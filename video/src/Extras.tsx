@@ -46,6 +46,9 @@ export const ZOOMS: Record<number, Zoom[]> = {
     { from: ['keeps running', 'the library preserves'], fromOff: 0.3, to: ['Batching evictions', 'Measured individually'], toOff: -0.4, x: 1350, y: 760, s: 1.6 },
     { from: ['Batching evictions', 'Measured individually'], fromOff: -0.1, to: 999, x: 960, y: 700, s: 1.5 },
   ],
+  7: [ // version 3: the 64 MB limit has dropped least-recently-used keys
+    { from: 'and a configured memory limit', fromOff: 2.2, to: 'Snapshots are crash-safe', toOff: -0.4, x: 860, y: 400, s: 1.75 },
+  ],
   6: [
     { from: ['so existing clients', 'so standard clients'], fromOff: -0.3, to: ['With the same', 'Under the same'], toOff: -0.4, x: 1386, y: 560, s: 1.8 },
   ],
@@ -55,8 +58,11 @@ const RAMP = 0.6; // seconds to zoom in or out
 export function cameraTransform(s: Timed & { n: number }, t: number): string {
   let w = 0, x = 960, y = 540, z = 1;
   for (const zm of ZOOMS[s.n] ?? []) {
-    const a = (typeof zm.from === 'number' ? zm.from : phraseAt(s, zm.from)) + (zm.fromOff ?? 0);
-    const b = (typeof zm.to === 'number' ? zm.to : phraseAt(s, zm.to)) + (zm.toOff ?? 0);
+    let a: number, b: number;
+    try { // a zoom whose words this version does not say is skipped
+      a = (typeof zm.from === 'number' ? zm.from : phraseAt(s, zm.from)) + (zm.fromOff ?? 0);
+      b = (typeof zm.to === 'number' ? zm.to : phraseAt(s, zm.to)) + (zm.toOff ?? 0);
+    } catch { continue; }
     const k = ramp(t, a, a + RAMP) * (1 - ramp(t, b - RAMP, b));
     if (k > w) { w = k; x = zm.x; y = zm.y; z = zm.s; }
   }

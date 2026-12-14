@@ -15,6 +15,16 @@ SCENES = [
     (6, 'Speed against Redis', ['scene6']),
     (7, 'Proof', []),
 ]
+SCENES_V3 = [
+    (1, 'A cache that never loses a key', ['scene1']),
+    (2, 'Mechanism: real page faults', ['scene2']),
+    (3, 'Concurrency and synchronisation', ['scene3']),
+    (4, 'Classical results on real faults', ['scene4']),
+    (5, 'Optimization', ['scene5a', 'scene5b']),
+    (6, 'Performance against Redis', ['scene6']),
+    (7, 'Built for real operation', ['scene7a', 'scene7b', 'scene7c']),
+    (8, 'Verification', []),
+]
 TITLES_V2 = {1: 'A cache that never loses a key', 2: 'Mechanism: real page faults', 3: 'Concurrency and synchronisation',
              4: 'Classical results on real faults', 6: 'Performance against Redis', 7: 'Verification'}
 # spoken spelling -> written spelling, for captions
@@ -64,11 +74,11 @@ def captions(n):
 
 def main():
     scenes = []
-    for n, title, clips in SCENES:
+    for n, title, clips in (SCENES_V3 if V == '-v3' else SCENES):
         voice = duration(os.path.join(PUB, f'voice{V}', f'scene{n}.mp3'))
         cl = [{'file': f'clips{V}/{c}.mp4', 'seconds': round(duration(os.path.join(PUB, f'clips{V}', f'{c}.mp4')), 3)} for c in clips]
         al = json.load(open(os.path.join(PUB, f'voice{V}', f'scene{n}.json')))['alignment']
-        scenes.append({'n': n, 'title': (TITLES_V2.get(n, title) if V else title), 'voice': f'voice{V}/scene{n}.mp3', 'voiceSeconds': round(voice, 3),
+        scenes.append({'n': n, 'title': (title if V == '-v3' else TITLES_V2.get(n, title) if V else title), 'voice': f'voice{V}/scene{n}.mp3', 'voiceSeconds': round(voice, 3),
                        'clips': cl, 'captions': captions(n),
                        'spoken': ''.join(al['characters']),
                        'starts': [round(x, 3) for x in al['character_start_times_seconds']]})

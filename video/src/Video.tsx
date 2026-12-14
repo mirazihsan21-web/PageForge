@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, Easing } from 'remotion';
 import manifestV1 from './manifest.json';
 import manifestV2 from './manifest-v2.json';
+import manifestV3 from './manifest-v3.json';
 import { cameraTransform, Diagram, diagramWeight, phraseAt } from './Extras';
 
 export const FPS = 30;
@@ -23,9 +24,8 @@ const TEXT = '"Segoe UI Variable Text", "Segoe UI", sans-serif';
 
 type Caption = { text: string; start: number; end: number; words: { w: string; t: number }[] };
 type Scene = { n: number; title: string; voice: string; voiceSeconds: number; clips: { file: string; seconds: number }[]; captions: Caption[]; spoken: string; starts: number[] };
-export type Version = 'v1' | 'v2';
-const SCENES: Record<Version, Scene[]> = { v1: manifestV1.scenes as Scene[], v2: manifestV2.scenes as Scene[] };
-const scenes = SCENES.v1; // 7 scenes in both versions
+export type Version = 'v1' | 'v2' | 'v3';
+const SCENES: Record<Version, Scene[]> = { v1: manifestV1.scenes as Scene[], v2: manifestV2.scenes as Scene[], v3: manifestV3.scenes as Scene[] };
 
 const sceneFrames = (s: Scene) => {
   const clips = s.clips.reduce((a, c) => a + Math.round(c.seconds * FPS), 0);
@@ -66,7 +66,7 @@ const Captions: React.FC<{ s: Scene }> = ({ s }) => {
   );
 };
 
-const Chapter: React.FC<{ s: Scene }> = ({ s }) => {
+const Chapter: React.FC<{ s: Scene; total: number }> = ({ s, total }) => {
   const f = useCurrentFrame();
   const o = ease(f, 6, 20) * (1 - ease(f, 4.2 * FPS, 4.8 * FPS));
   if (o <= 0) return null;
@@ -74,7 +74,7 @@ const Chapter: React.FC<{ s: Scene }> = ({ s }) => {
     <div style={{ position: 'absolute', right: 40, top: 32, opacity: o, transform: `translateY(${(1 - o) * -8}px)`,
       background: C.panel, border: `1px solid ${C.line}`, borderRadius: 8, boxShadow: '0 8px 24px rgba(0,0,0,.14)',
       padding: '14px 22px', display: 'flex', alignItems: 'center', gap: 16, fontFamily: FONT }}>
-      <span style={{ fontSize: 22, color: C.mute }}>{s.n} of {scenes.length}</span>
+      <span style={{ fontSize: 22, color: C.mute }}>{s.n} of {total}</span>
       <span style={{ width: 3, height: 26, background: C.accent, borderRadius: 2 }} />
       <span style={{ fontSize: 28, fontWeight: 600, color: C.ink }}>{s.title}</span>
     </div>
@@ -224,8 +224,66 @@ const Proof: React.FC<{ s: Scene }> = ({ s }) => {
   );
 };
 
+// ------------------------------------------------------------------ version 3, scene 7: operations
+const MONO = '"Cascadia Mono", Consolas, monospace';
+const OpsOverlay: React.FC<{ s: Scene }> = ({ s }) => {
+  const f = useCurrentFrame();
+  const at = (p: string) => phraseAt(s, p) * FPS;
+  const win = (a: number, b: number) => ease(f, a - 9, a + 6) * (1 - ease(f, b - 9, b));
+  const snap = win(at('Snapshots are crash-safe'), at('I O completion ports'));
+  const io = win(at('I O completion ports'), at('The cache also runs'));
+  const svc = win(at('The cache also runs'), at('Under genuine pressure'));
+  const w = Math.max(snap, io, svc);
+  if (w <= 0) return null;
+  const step = (p: string) => ease(f, at(p) - 6, at(p) + 8);
+  const steps = [
+    { p: 'written to a temporary', label: 'Write every key to FILE.tmp', code: 'WriteFile' },
+    { p: 'flushed to disk', label: 'Force it onto the disk', code: 'FlushFileBuffers' },
+    { p: 'swapped in with', label: 'Replace the old file in one atomic step', code: 'MoveFileEx(MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)' },
+    { p: 'so a crash mid-save', label: 'A crash at any moment leaves the old or the new snapshot, never half of one', code: 'tested: 8 kills in the middle of SAVE; a CRC-32 rejects damaged files' },
+  ];
+  return (
+    <AbsoluteFill style={{ background: `rgba(243,243,243,${0.94 * w})`, alignItems: 'center', justifyContent: 'flex-start', paddingTop: 90 }}>
+      {snap > 0 && <div style={{ position: 'absolute', top: 90, opacity: snap }}><Card width={1500}>
+        <div style={{ fontFamily: FONT, fontSize: 46, fontWeight: 600, color: C.ink, marginBottom: 22 }}>Crash-safe snapshots</div>
+        {steps.map((x, i) => { const a = step(x.p); return (
+          <div key={x.p} style={{ display: 'flex', gap: 20, alignItems: 'flex-start', padding: '14px 0', borderTop: `1px solid ${C.line}`, opacity: 0.25 + 0.75 * a }}>
+            <div style={{ width: 34, height: 34, borderRadius: 17, background: a > 0.5 ? (i === 3 ? C.good : C.accent) : C.grey, color: '#fff', fontFamily: TEXT, fontSize: 20,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{i === 3 ? '✓' : i + 1}</div>
+            <div><div style={{ fontFamily: TEXT, fontSize: 32, color: C.ink }}>{x.label}</div>
+              <div style={{ fontFamily: MONO, fontSize: 22, color: C.mute, marginTop: 4 }}>{x.code}</div></div>
+          </div>); })}
+      </Card></div>}
+      {io > 0 && <div style={{ position: 'absolute', top: 120, opacity: io }}><Card width={1640}>
+        <div style={{ fontFamily: FONT, fontSize: 46, fontWeight: 600, color: C.ink }}>5,000 idle clients</div>
+        <div style={{ fontFamily: TEXT, fontSize: 24, color: C.mute, marginTop: 8 }}>I/O completion ports against one thread per client. Measured with engine/tests/io_models.py.</div>
+        <div style={{ display: 'flex', gap: 80, marginTop: 40 }}>
+          <Bars title="Threads" note="fewer is better" grow={ease(f, at('I O completion ports'), at('I O completion ports') + 24)} rows={[
+            { label: 'I/O completion ports', value: 19, text: '19', color: C.accent },
+            { label: 'Thread per client', value: 5007, text: '5,007', color: C.grey },
+          ]} />
+          <Bars title="Private memory" note="fewer is better" grow={ease(f, at('nineteen threads'), at('nineteen threads') + 24)} rows={[
+            { label: 'I/O completion ports', value: 32.8, text: '32.8 MB', color: C.accent },
+            { label: 'Thread per client', value: 522.7, text: '522.7 MB', color: C.grey },
+          ]} />
+        </div>
+      </Card></div>}
+      {svc > 0 && <div style={{ position: 'absolute', top: 160, opacity: svc }}><Card width={1500}>
+        <div style={{ fontFamily: FONT, fontSize: 46, fontWeight: 600, color: C.ink, marginBottom: 24 }}>A Windows service</div>
+        <div style={{ background: '#1B1B1B', borderRadius: 8, padding: '22px 26px', fontFamily: MONO, fontSize: 24, color: '#F3F3F3', lineHeight: 1.6 }}>
+          <div>&gt; pfcache.exe service install --port 6379 --maxmemory 1gb --snapshot pfcache.snap</div>
+          <div>&gt; pfcache.exe service start</div>
+        </div>
+        <div style={{ fontFamily: TEXT, fontSize: 28, color: C.ink, marginTop: 24, opacity: step('restarts itself') }}>
+          Starts with Windows, runs as LocalService, and is restarted automatically if its process is killed (tested).
+        </div>
+      </Card></div>}
+    </AbsoluteFill>
+  );
+};
+
 // ------------------------------------------------------------------ one scene
-const SceneView: React.FC<{ s: Scene }> = ({ s }) => {
+const SceneView: React.FC<{ s: Scene; total: number }> = ({ s, total }) => {
   const f = useCurrentFrame();
   const fadeIn = ease(f, 0, 8);
   const t = f / FPS;
@@ -250,8 +308,9 @@ const SceneView: React.FC<{ s: Scene }> = ({ s }) => {
       </AbsoluteFill>
       {s.n === 2 && dw > 0 && <Diagram s={s} t={t} w={dw} />}
       {s.n === 6 && <RedisOverlay s={s} />}
+      {s.spoken.includes('Snapshots are crash-safe') && <OpsOverlay s={s} />}
       <Audio src={staticFile(s.voice)} />
-      <Chapter s={s} />
+      <Chapter s={s} total={total} />
       <Captions s={s} />
     </AbsoluteFill>
   );
@@ -265,7 +324,7 @@ export const PageForgeVideo: React.FC<{ v: Version }> = ({ v }) => {
       {SCENES[v].map((s) => {
         const d = sceneFrames(s), from = at;
         at += d;
-        return <Sequence key={s.n} from={from} durationInFrames={d}><SceneView s={s} /></Sequence>;
+        return <Sequence key={s.n} from={from} durationInFrames={d}><SceneView s={s} total={SCENES[v].length} /></Sequence>;
       })}
       <Sequence from={at} durationInFrames={END}><EndCard tagline={taglineOf(SCENES[v][SCENES[v].length - 1])} /></Sequence>
     </AbsoluteFill>

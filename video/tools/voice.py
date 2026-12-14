@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = os.environ.get('PF_V', '')
 SCRIPT = os.path.join(ROOT, '..', 'docs', f"video-script{'-' + V if V else ''}.md")
 OUT = os.path.join(ROOT, 'public', f"voice{'-' + V if V else ''}")
-VOICE = {'': 'onwK4e9ZLuTAKqWW03F9', 'v2': 'cjVigY5qzO86Huf0OWal'}[V]  # Daniel, Eric (premade)
+VOICE = {'': 'onwK4e9ZLuTAKqWW03F9', 'v2': 'cjVigY5qzO86Huf0OWal', 'v3': 'cjVigY5qzO86Huf0OWal'}[V]  # Daniel, Eric, Eric (premade)
 SPEED = float(os.environ.get('PF_SPEED', '1.12'))
 
 def blocks():
