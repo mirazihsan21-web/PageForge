@@ -107,20 +107,29 @@ const TitleCard: React.FC = () => {
   );
 };
 
-const EndCard: React.FC = () => {
-  const f = useCurrentFrame();
-  const a = ease(f, 4, 26);
-  return (
-    <AbsoluteFill style={{ background: C.window, alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ opacity: a, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26 }}>
-        <Logo size={72} />
-        <div style={{ fontFamily: FONT, fontSize: 84, fontWeight: 600, color: C.ink }}>PageForge</div>
-        <div style={{ fontFamily: TEXT, fontSize: 32, color: C.mute }}>Code, measurements and documentation</div>
-        <div style={{ fontFamily: FONT, fontSize: 40, fontWeight: 600, color: C.accent, marginTop: 6 }}>{REPO}</div>
+// The closing card: shown when the voice says the last sentence, and kept as the end card.
+const taglineOf = (s: Scene) =>
+  s.spoken.includes('rebuilt and proven')
+    ? "An operating system's memory manager, rebuilt and proven."
+    : "An operating system's memory manager, reimplemented and measured.";
+
+const Closing: React.FC<{ tagline: string; link: number }> = ({ tagline, link }) => (
+  <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, marginTop: -60 }}>
+      <Logo size={72} />
+      <div style={{ fontFamily: FONT, fontSize: 92, fontWeight: 600, color: C.ink, letterSpacing: -1 }}>PageForge</div>
+      <div style={{ fontFamily: FONT, fontSize: 38, color: C.ink }}>{tagline}</div>
+      <div style={{ opacity: link, transform: `translateY(${(1 - link) * 10}px)`, marginTop: 18, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+        <div style={{ fontFamily: FONT, fontSize: 44, fontWeight: 600, color: C.accent }}>{REPO}</div>
+        <div style={{ fontFamily: TEXT, fontSize: 28, color: C.mute }}>Code, measurements and documentation</div>
       </div>
-    </AbsoluteFill>
-  );
-};
+    </div>
+  </AbsoluteFill>
+);
+
+const EndCard: React.FC<{ tagline: string }> = ({ tagline }) => (
+  <AbsoluteFill style={{ background: C.window }}><Closing tagline={tagline} link={1} /></AbsoluteFill>
+);
 
 // ------------------------------------------------------------------ scene 6: against Redis
 const Bars: React.FC<{ title: string; note: string; rows: { label: string; value: number; text: string; color: string }[]; grow: number }> = ({ title, note, rows, grow }) => {
@@ -184,11 +193,14 @@ const Proof: React.FC<{ s: Scene }> = ({ s }) => {
     { at: ['Five test suites', 'Correctness is verified'], big: '5 test suites', small: '40 C++ test cases with about 96,000 checks, plus end-to-end tests over TCP for every command' },
     { at: ['A one-hour soak', 'a one-hour soak'], big: '33.4 million replies, 0 wrong', small: 'One hour of mixed traffic with real memory squeezes; no keys dropped, no leaked handles' },
     { at: ['and testing caught', 'Testing also exposed'], big: 'A real deadlock, fixed', small: 'Client and server waited on each other (circular wait). Each connection now receives and sends at the same time, and a test guards it' },
-    { at: ['The code is on GitHub', 'The code is available'], big: REPO, small: 'Code, measurements, design notes and a user guide' },
   ];
-  const out = 1 - ease(f, sceneFrames(s) - GAP - 10, sceneFrames(s) - GAP);
+  // "PageForge: ..." -> the proof card gives way to the closing card; the link appears with "The code is on GitHub"
+  const k = ease(f, phraseAt(s, 'PageForge:') * FPS - 8, phraseAt(s, 'PageForge:') * FPS + 8);
+  const link = ease(f, phraseAt(s, ['The code is on GitHub', 'The code is available']) * FPS - 4, phraseAt(s, ['The code is on GitHub', 'The code is available']) * FPS + 12);
   return (
-    <AbsoluteFill style={{ background: C.window, alignItems: 'center', justifyContent: 'flex-start', paddingTop: 60, opacity: out }}>
+    <AbsoluteFill style={{ background: C.window }}>
+    <AbsoluteFill style={{ opacity: k }}><Closing tagline={taglineOf(s)} link={link} /></AbsoluteFill>
+    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'flex-start', paddingTop: 60, opacity: 1 - k }}>
       <Card width={1500}>
         <div style={{ fontFamily: FONT, fontSize: 52, fontWeight: 600, color: C.ink, marginBottom: 28 }}>How we know it works</div>
         {items.map((it) => {
@@ -200,13 +212,14 @@ const Proof: React.FC<{ s: Scene }> = ({ s }) => {
               <div style={{ width: 30, height: 30, borderRadius: 15, background: a > 0.5 ? C.good : C.grey, marginTop: 8, flexShrink: 0,
                 display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 20, fontFamily: TEXT }}>✓</div>
               <div>
-                <div style={{ fontFamily: FONT, fontSize: 38, fontWeight: 600, color: it.big === REPO && a > 0.5 ? C.accent : C.ink }}>{it.big}</div>
+                <div style={{ fontFamily: FONT, fontSize: 38, fontWeight: 600, color: C.ink }}>{it.big}</div>
                 <div style={{ fontFamily: TEXT, fontSize: 26, color: C.mute, marginTop: 4, maxWidth: 1250 }}>{it.small}</div>
               </div>
             </div>
           );
         })}
       </Card>
+    </AbsoluteFill>
     </AbsoluteFill>
   );
 };
@@ -254,7 +267,7 @@ export const PageForgeVideo: React.FC<{ v: Version }> = ({ v }) => {
         at += d;
         return <Sequence key={s.n} from={from} durationInFrames={d}><SceneView s={s} /></Sequence>;
       })}
-      <Sequence from={at} durationInFrames={END}><EndCard /></Sequence>
+      <Sequence from={at} durationInFrames={END}><EndCard tagline={taglineOf(SCENES[v][SCENES[v].length - 1])} /></Sequence>
     </AbsoluteFill>
   );
 };
