@@ -13,44 +13,344 @@
    ],
    "captions": [
     {
-     "text": "PageForge is a Redis-compatible cache that responds to memory pressure by",
+     "text": "PageForge is a Redis-compatible cache that responds",
      "start": 0.0,
-     "end": 3.634
+     "end": 2.705,
+     "words": [
+      {
+       "w": "PageForge",
+       "t": 0.0
+      },
+      {
+       "w": "is",
+       "t": 0.639
+      },
+      {
+       "w": "a",
+       "t": 0.813
+      },
+      {
+       "w": "Redis-compatible",
+       "t": 0.894
+      },
+      {
+       "w": "cache",
+       "t": 1.753
+      },
+      {
+       "w": "that",
+       "t": 2.148
+      },
+      {
+       "w": "responds",
+       "t": 2.322
+      }
+     ]
     },
     {
-     "text": "compressing data rather than evicting it.",
-     "start": 3.68,
-     "end": 5.538
+     "text": "to memory pressure by compressing data rather",
+     "start": 2.74,
+     "end": 4.737,
+     "words": [
+      {
+       "w": "to",
+       "t": 2.74
+      },
+      {
+       "w": "memory",
+       "t": 2.856
+      },
+      {
+       "w": "pressure",
+       "t": 3.17
+      },
+      {
+       "w": "by",
+       "t": 3.541
+      },
+      {
+       "w": "compressing",
+       "t": 3.68
+      },
+      {
+       "w": "data",
+       "t": 4.18
+      },
+      {
+       "w": "rather",
+       "t": 4.505
+      }
+     ]
+    },
+    {
+     "text": "than evicting it.",
+     "start": 4.783,
+     "end": 5.538,
+     "words": [
+      {
+       "w": "than",
+       "t": 4.783
+      },
+      {
+       "w": "evicting",
+       "t": 4.957
+      },
+      {
+       "w": "it.",
+       "t": 5.341
+      }
+     ]
     },
     {
      "text": "Here, a hundred thousand keys are loaded,",
      "start": 6.072,
-     "end": 8.173
+     "end": 8.173,
+     "words": [
+      {
+       "w": "Here,",
+       "t": 6.072
+      },
+      {
+       "w": "a",
+       "t": 6.653
+      },
+      {
+       "w": "hundred",
+       "t": 6.792
+      },
+      {
+       "w": "thousand",
+       "t": 7.082
+      },
+      {
+       "w": "keys",
+       "t": 7.442
+      },
+      {
+       "w": "are",
+       "t": 7.674
+      },
+      {
+       "w": "loaded,",
+       "t": 7.814
+      }
+     ]
     },
     {
-     "text": "and the available RAM is then reduced to forty megabytes.",
+     "text": "and the available RAM is then reduced",
      "start": 8.324,
-     "end": 11.064
+     "end": 10.054,
+     "words": [
+      {
+       "w": "and",
+       "t": 8.324
+      },
+      {
+       "w": "the",
+       "t": 8.545
+      },
+      {
+       "w": "available",
+       "t": 8.673
+      },
+      {
+       "w": "RAM",
+       "t": 9.125
+      },
+      {
+       "w": "is",
+       "t": 9.416
+      },
+      {
+       "w": "then",
+       "t": 9.532
+      },
+      {
+       "w": "reduced",
+       "t": 9.718
+      }
+     ]
     },
     {
-     "text": "The cache compresses its least recently used values and contracts from",
+     "text": "to forty megabytes.",
+     "start": 10.077,
+     "end": 11.064,
+     "words": [
+      {
+       "w": "to",
+       "t": 10.077
+      },
+      {
+       "w": "forty",
+       "t": 10.194
+      },
+      {
+       "w": "megabytes.",
+       "t": 10.472
+      }
+     ]
+    },
+    {
+     "text": "The cache compresses its least recently used",
      "start": 11.691,
-     "end": 15.267
+     "end": 14.083,
+     "words": [
+      {
+       "w": "The",
+       "t": 11.691
+      },
+      {
+       "w": "cache",
+       "t": 11.854
+      },
+      {
+       "w": "compresses",
+       "t": 12.132
+      },
+      {
+       "w": "its",
+       "t": 12.736
+      },
+      {
+       "w": "least",
+       "t": 13.014
+      },
+      {
+       "w": "recently",
+       "t": 13.398
+      },
+      {
+       "w": "used",
+       "t": 13.885
+      }
+     ]
     },
     {
-     "text": "a hundred and twenty megabytes to forty-four.",
-     "start": 15.302,
-     "end": 17.252
+     "text": "values and contracts from a hundred and",
+     "start": 14.129,
+     "end": 15.685,
+     "words": [
+      {
+       "w": "values",
+       "t": 14.129
+      },
+      {
+       "w": "and",
+       "t": 14.535
+      },
+      {
+       "w": "contracts",
+       "t": 14.675
+      },
+      {
+       "w": "from",
+       "t": 15.151
+      },
+      {
+       "w": "a",
+       "t": 15.302
+      },
+      {
+       "w": "hundred",
+       "t": 15.371
+      },
+      {
+       "w": "and",
+       "t": 15.615
+      }
+     ]
     },
     {
-     "text": "No key is lost, and every value is verified byte for",
+     "text": "twenty megabytes to forty-four.",
+     "start": 15.72,
+     "end": 17.252,
+     "words": [
+      {
+       "w": "twenty",
+       "t": 15.72
+      },
+      {
+       "w": "megabytes",
+       "t": 15.998
+      },
+      {
+       "w": "to",
+       "t": 16.474
+      },
+      {
+       "w": "forty-four.",
+       "t": 16.614
+      }
+     ]
+    },
+    {
+     "text": "No key is lost,",
      "start": 17.879,
-     "end": 20.503
+     "end": 18.819,
+     "words": [
+      {
+       "w": "No",
+       "t": 17.879
+      },
+      {
+       "w": "key",
+       "t": 18.042
+      },
+      {
+       "w": "is",
+       "t": 18.216
+      },
+      {
+       "w": "lost,",
+       "t": 18.355
+      }
+     ]
+    },
+    {
+     "text": "and every value is verified byte for",
+     "start": 18.97,
+     "end": 20.503,
+     "words": [
+      {
+       "w": "and",
+       "t": 18.97
+      },
+      {
+       "w": "every",
+       "t": 19.144
+      },
+      {
+       "w": "value",
+       "t": 19.365
+      },
+      {
+       "w": "is",
+       "t": 19.667
+      },
+      {
+       "w": "verified",
+       "t": 19.771
+      },
+      {
+       "w": "byte",
+       "t": 20.178
+      },
+      {
+       "w": "for",
+       "t": 20.41
+      }
+     ]
     },
     {
      "text": "byte.",
      "start": 20.549,
-     "end": 21.083
+     "end": 21.083,
+     "words": [
+      {
+       "w": "byte.",
+       "t": 20.549
+      }
+     ]
     }
    ],
    "spoken": "PageForge is a Redis-compatible cache that responds to memory pressure by compressing data rather than evicting it. Here, a hundred thousand keys are loaded, and the available RAM is then reduced to forty megabytes. The cache compresses its least recently used values and contracts from a hundred and twenty megabytes to forty-four. No key is lost, and every value is verified byte for byte.",
@@ -461,74 +761,521 @@
    ],
    "captions": [
     {
-     "text": "Beneath it is a user-space virtual memory manager driven by genuine",
+     "text": "Beneath it is a user-space virtual memory",
      "start": 0.0,
-     "end": 3.471
+     "end": 2.032,
+     "words": [
+      {
+       "w": "Beneath",
+       "t": 0.0
+      },
+      {
+       "w": "it",
+       "t": 0.372
+      },
+      {
+       "w": "is",
+       "t": 0.488
+      },
+      {
+       "w": "a",
+       "t": 0.604
+      },
+      {
+       "w": "user-space",
+       "t": 0.708
+      },
+      {
+       "w": "virtual",
+       "t": 1.358
+      },
+      {
+       "w": "memory",
+       "t": 1.753
+      }
+     ]
     },
     {
-     "text": "CPU page faults.",
-     "start": 3.495,
-     "end": 4.748
+     "text": "manager driven by genuine CPU page faults.",
+     "start": 2.078,
+     "end": 4.748,
+     "words": [
+      {
+       "w": "manager",
+       "t": 2.078
+      },
+      {
+       "w": "driven",
+       "t": 2.682
+      },
+      {
+       "w": "by",
+       "t": 2.972
+      },
+      {
+       "w": "genuine",
+       "t": 3.135
+      },
+      {
+       "w": "CPU",
+       "t": 3.495
+      },
+      {
+       "w": "page",
+       "t": 3.947
+      },
+      {
+       "w": "faults.",
+       "t": 4.249
+      }
+     ]
     },
     {
-     "text": "The region is reserved with VirtualAlloc and left inaccessible.",
+     "text": "The region is reserved with VirtualAlloc and",
      "start": 5.375,
-     "end": 8.348
+     "end": 7.407,
+     "words": [
+      {
+       "w": "The",
+       "t": 5.375
+      },
+      {
+       "w": "region",
+       "t": 5.538
+      },
+      {
+       "w": "is",
+       "t": 5.828
+      },
+      {
+       "w": "reserved",
+       "t": 5.968
+      },
+      {
+       "w": "with",
+       "t": 6.351
+      },
+      {
+       "w": "VirtualAlloc",
+       "t": 6.513
+      },
+      {
+       "w": "and",
+       "t": 7.338
+      }
+     ]
     },
     {
-     "text": "On first access, the processor raises an access violation;",
+     "text": "left inaccessible.",
+     "start": 7.454,
+     "end": 8.348,
+     "words": [
+      {
+       "w": "left",
+       "t": 7.454
+      },
+      {
+       "w": "inaccessible.",
+       "t": 7.674
+      }
+     ]
+    },
+    {
+     "text": "On first access,",
      "start": 8.975,
-     "end": 11.854
+     "end": 9.834,
+     "words": [
+      {
+       "w": "On",
+       "t": 8.975
+      },
+      {
+       "w": "first",
+       "t": 9.183
+      },
+      {
+       "w": "access,",
+       "t": 9.462
+      }
+     ]
+    },
+    {
+     "text": "the processor raises an access violation;",
+     "start": 9.857,
+     "end": 11.854,
+     "words": [
+      {
+       "w": "the",
+       "t": 9.857
+      },
+      {
+       "w": "processor",
+       "t": 9.973
+      },
+      {
+       "w": "raises",
+       "t": 10.472
+      },
+      {
+       "w": "an",
+       "t": 10.82
+      },
+      {
+       "w": "access",
+       "t": 10.937
+      },
+      {
+       "w": "violation;",
+       "t": 11.262
+      }
+     ]
     },
     {
      "text": "a vectored exception handler commits the page,",
      "start": 12.307,
-     "end": 14.663
+     "end": 14.663,
+     "words": [
+      {
+       "w": "a",
+       "t": 12.307
+      },
+      {
+       "w": "vectored",
+       "t": 12.411
+      },
+      {
+       "w": "exception",
+       "t": 12.829
+      },
+      {
+       "w": "handler",
+       "t": 13.398
+      },
+      {
+       "w": "commits",
+       "t": 13.758
+      },
+      {
+       "w": "the",
+       "t": 14.106
+      },
+      {
+       "w": "page,",
+       "t": 14.222
+      }
+     ]
     },
     {
-     "text": "restores its contents, and grants access with VirtualProtect,",
+     "text": "restores its contents,",
      "start": 14.849,
-     "end": 18.518
+     "end": 16.115,
+     "words": [
+      {
+       "w": "restores",
+       "t": 14.849
+      },
+      {
+       "w": "its",
+       "t": 15.256
+      },
+      {
+       "w": "contents,",
+       "t": 15.418
+      }
+     ]
+    },
+    {
+     "text": "and grants access with VirtualProtect,",
+     "start": 16.3,
+     "end": 18.518,
+     "words": [
+      {
+       "w": "and",
+       "t": 16.3
+      },
+      {
+       "w": "grants",
+       "t": 16.509
+      },
+      {
+       "w": "access",
+       "t": 16.858
+      },
+      {
+       "w": "with",
+       "t": 17.38
+      },
+      {
+       "w": "VirtualProtect,",
+       "t": 17.612
+      }
+     ]
     },
     {
      "text": "within a few microseconds.",
      "start": 18.564,
-     "end": 19.9
+     "end": 19.9,
+     "words": [
+      {
+       "w": "within",
+       "t": 18.564
+      },
+      {
+       "w": "a",
+       "t": 18.855
+      },
+      {
+       "w": "few",
+       "t": 18.924
+      },
+      {
+       "w": "microseconds.",
+       "t": 19.098
+      }
+     ]
     },
     {
      "text": "When the frame budget is exhausted,",
      "start": 20.561,
-     "end": 22.024
+     "end": 22.024,
+     "words": [
+      {
+       "w": "When",
+       "t": 20.561
+      },
+      {
+       "w": "the",
+       "t": 20.735
+      },
+      {
+       "w": "frame",
+       "t": 20.84
+      },
+      {
+       "w": "budget",
+       "t": 21.072
+      },
+      {
+       "w": "is",
+       "t": 21.386
+      },
+      {
+       "w": "exhausted,",
+       "t": 21.525
+      }
+     ]
     },
     {
-     "text": "the Clock algorithm selects a page that has not been referenced",
+     "text": "the Clock algorithm selects a page that",
      "start": 22.047,
-     "end": 24.787
+     "end": 23.87,
+     "words": [
+      {
+       "w": "the",
+       "t": 22.047
+      },
+      {
+       "w": "Clock",
+       "t": 22.163
+      },
+      {
+       "w": "algorithm",
+       "t": 22.523
+      },
+      {
+       "w": "selects",
+       "t": 23.023
+      },
+      {
+       "w": "a",
+       "t": 23.348
+      },
+      {
+       "w": "page",
+       "t": 23.417
+      },
+      {
+       "w": "that",
+       "t": 23.742
+      }
+     ]
     },
     {
-     "text": "recently.",
-     "start": 24.834,
-     "end": 25.321
+     "text": "has not been referenced recently.",
+     "start": 23.917,
+     "end": 25.321,
+     "words": [
+      {
+       "w": "has",
+       "t": 23.917
+      },
+      {
+       "w": "not",
+       "t": 24.067
+      },
+      {
+       "w": "been",
+       "t": 24.242
+      },
+      {
+       "w": "referenced",
+       "t": 24.439
+      },
+      {
+       "w": "recently.",
+       "t": 24.834
+      }
+     ]
     },
     {
-     "text": "It is made read-only, compressed with LZ4,",
+     "text": "It is made read-only,",
      "start": 25.542,
-     "end": 27.934
+     "end": 26.448,
+     "words": [
+      {
+       "w": "It",
+       "t": 25.542
+      },
+      {
+       "w": "is",
+       "t": 25.67
+      },
+      {
+       "w": "made",
+       "t": 25.774
+      },
+      {
+       "w": "read-only,",
+       "t": 25.983
+      }
+     ]
+    },
+    {
+     "text": "compressed with LZ4,",
+     "start": 26.471,
+     "end": 27.934,
+     "words": [
+      {
+       "w": "compressed",
+       "t": 26.471
+      },
+      {
+       "w": "with",
+       "t": 26.9
+      },
+      {
+       "w": "LZ4,",
+       "t": 27.156
+      }
+     ]
     },
     {
      "text": "and decommitted with VirtualFree.",
      "start": 28.178,
-     "end": 30.012
+     "end": 30.012,
+     "words": [
+      {
+       "w": "and",
+       "t": 28.178
+      },
+      {
+       "w": "decommitted",
+       "t": 28.537
+      },
+      {
+       "w": "with",
+       "t": 29.083
+      },
+      {
+       "w": "VirtualFree.",
+       "t": 29.281
+      }
+     ]
     },
     {
      "text": "Windows' own accounting confirms the result:",
      "start": 30.407,
-     "end": 32.392
+     "end": 32.392,
+     "words": [
+      {
+       "w": "Windows'",
+       "t": 30.407
+      },
+      {
+       "w": "own",
+       "t": 30.825
+      },
+      {
+       "w": "accounting",
+       "t": 30.976
+      },
+      {
+       "w": "confirms",
+       "t": 31.428
+      },
+      {
+       "w": "the",
+       "t": 31.811
+      },
+      {
+       "w": "result:",
+       "t": 31.928
+      }
+     ]
     },
     {
-     "text": "sixteen megabytes of data served from two megabytes of RAM.",
+     "text": "sixteen megabytes of data served from two",
      "start": 32.926,
-     "end": 35.898
+     "end": 34.702,
+     "words": [
+      {
+       "w": "sixteen",
+       "t": 32.926
+      },
+      {
+       "w": "megabytes",
+       "t": 33.321
+      },
+      {
+       "w": "of",
+       "t": 33.739
+      },
+      {
+       "w": "data",
+       "t": 33.843
+      },
+      {
+       "w": "served",
+       "t": 34.11
+      },
+      {
+       "w": "from",
+       "t": 34.366
+      },
+      {
+       "w": "two",
+       "t": 34.551
+      }
+     ]
+    },
+    {
+     "text": "megabytes of RAM.",
+     "start": 34.749,
+     "end": 35.898,
+     "words": [
+      {
+       "w": "megabytes",
+       "t": 34.749
+      },
+      {
+       "w": "of",
+       "t": 35.19
+      },
+      {
+       "w": "RAM.",
+       "t": 35.306
+      }
+     ]
     }
    ],
    "spoken": "Beneath it is a user-space virtual memory manager driven by genuine CPU page faults. The region is reserved with Virtual Alloc and left inaccessible. On first access, the processor raises an access violation; a vectored exception handler commits the page, restores its contents, and grants access with Virtual Protect, within a few microseconds. <break time=\"0.6s\" /> When the frame budget is exhausted, the Clock algorithm selects a page that has not been referenced recently. It is made read-only, compressed with L Z 4, and decommitted with Virtual Free. Windows' own accounting confirms the result: sixteen megabytes of data served from two megabytes of RAM.",
@@ -1212,42 +1959,344 @@
     {
      "text": "Eviction is concurrent.",
      "start": 0.0,
-     "end": 1.254
+     "end": 1.254,
+     "words": [
+      {
+       "w": "Eviction",
+       "t": 0.0
+      },
+      {
+       "w": "is",
+       "t": 0.511
+      },
+      {
+       "w": "concurrent.",
+       "t": 0.627
+      }
+     ]
     },
     {
-     "text": "A scanner thread, modelled on Linux's kswapd,",
+     "text": "A scanner thread,",
      "start": 1.44,
-     "end": 4.725
+     "end": 2.403,
+     "words": [
+      {
+       "w": "A",
+       "t": 1.44
+      },
+      {
+       "w": "scanner",
+       "t": 1.567
+      },
+      {
+       "w": "thread,",
+       "t": 1.939
+      }
+     ]
     },
     {
-     "text": "places victims in a bounded buffer synchronised by two semaphores and",
+     "text": "modelled on Linux's kswapd,",
+     "start": 2.554,
+     "end": 4.725,
+     "words": [
+      {
+       "w": "modelled",
+       "t": 2.554
+      },
+      {
+       "w": "on",
+       "t": 2.972
+      },
+      {
+       "w": "Linux's",
+       "t": 3.123
+      },
+      {
+       "w": "kswapd,",
+       "t": 3.669
+      }
+     ]
+    },
+    {
+     "text": "places victims in a bounded buffer synchronised",
      "start": 4.876,
-     "end": 8.568
+     "end": 7.245,
+     "words": [
+      {
+       "w": "places",
+       "t": 4.876
+      },
+      {
+       "w": "victims",
+       "t": 5.306
+      },
+      {
+       "w": "in",
+       "t": 5.735
+      },
+      {
+       "w": "a",
+       "t": 5.851
+      },
+      {
+       "w": "bounded",
+       "t": 5.921
+      },
+      {
+       "w": "buffer",
+       "t": 6.281
+      },
+      {
+       "w": "synchronised",
+       "t": 6.687
+      }
+     ]
     },
     {
-     "text": "a critical section, and a pool of compressor threads consumes them:",
-     "start": 8.603,
-     "end": 11.935
+     "text": "by two semaphores and a critical section,",
+     "start": 7.291,
+     "end": 9.578,
+     "words": [
+      {
+       "w": "by",
+       "t": 7.291
+      },
+      {
+       "w": "two",
+       "t": 7.442
+      },
+      {
+       "w": "semaphores",
+       "t": 7.628
+      },
+      {
+       "w": "and",
+       "t": 8.382
+      },
+      {
+       "w": "a",
+       "t": 8.603
+      },
+      {
+       "w": "critical",
+       "t": 8.673
+      },
+      {
+       "w": "section,",
+       "t": 9.056
+      }
+     ]
+    },
+    {
+     "text": "and a pool of compressor threads consumes",
+     "start": 9.764,
+     "end": 11.622,
+     "words": [
+      {
+       "w": "and",
+       "t": 9.764
+      },
+      {
+       "w": "a",
+       "t": 9.95
+      },
+      {
+       "w": "pool",
+       "t": 10.019
+      },
+      {
+       "w": "of",
+       "t": 10.228
+      },
+      {
+       "w": "compressor",
+       "t": 10.333
+      },
+      {
+       "w": "threads",
+       "t": 10.82
+      },
+      {
+       "w": "consumes",
+       "t": 11.192
+      }
+     ]
+    },
+    {
+     "text": "them:",
+     "start": 11.668,
+     "end": 11.935,
+     "words": [
+      {
+       "w": "them:",
+       "t": 11.668
+      }
+     ]
     },
     {
      "text": "the classic producer-consumer problem.",
      "start": 12.225,
-     "end": 14.013
+     "end": 14.013,
+     "words": [
+      {
+       "w": "the",
+       "t": 12.225
+      },
+      {
+       "w": "classic",
+       "t": 12.365
+      },
+      {
+       "w": "producer-consumer",
+       "t": 12.748
+      },
+      {
+       "w": "problem.",
+       "t": 13.584
+      }
+     ]
     },
     {
-     "text": "Write-protecting a page before compression is what prevents a race.",
+     "text": "Write-protecting a page before compression is what",
      "start": 14.814,
-     "end": 17.821
+     "end": 16.974,
+     "words": [
+      {
+       "w": "Write-protecting",
+       "t": 14.814
+      },
+      {
+       "w": "a",
+       "t": 15.546
+      },
+      {
+       "w": "page",
+       "t": 15.616
+      },
+      {
+       "w": "before",
+       "t": 15.952
+      },
+      {
+       "w": "compression",
+       "t": 16.231
+      },
+      {
+       "w": "is",
+       "t": 16.73
+      },
+      {
+       "w": "what",
+       "t": 16.846
+      }
+     ]
     },
     {
-     "text": "With that step removed, concurrent writes are lost;",
+     "text": "prevents a race.",
+     "start": 17.02,
+     "end": 17.821,
+     "words": [
+      {
+       "w": "prevents",
+       "t": 17.02
+      },
+      {
+       "w": "a",
+       "t": 17.392
+      },
+      {
+       "w": "race.",
+       "t": 17.473
+      }
+     ]
+    },
+    {
+     "text": "With that step removed,",
      "start": 18.158,
-     "end": 20.724
+     "end": 19.215,
+     "words": [
+      {
+       "w": "With",
+       "t": 18.158
+      },
+      {
+       "w": "that",
+       "t": 18.344
+      },
+      {
+       "w": "step",
+       "t": 18.53
+      },
+      {
+       "w": "removed,",
+       "t": 18.762
+      }
+     ]
     },
     {
-     "text": "with it restored, the loss is zero.",
+     "text": "concurrent writes are lost;",
+     "start": 19.435,
+     "end": 20.724,
+     "words": [
+      {
+       "w": "concurrent",
+       "t": 19.435
+      },
+      {
+       "w": "writes",
+       "t": 19.876
+      },
+      {
+       "w": "are",
+       "t": 20.143
+      },
+      {
+       "w": "lost;",
+       "t": 20.283
+      }
+     ]
+    },
+    {
+     "text": "with it restored,",
      "start": 21.258,
-     "end": 23.313
+     "end": 22.047,
+     "words": [
+      {
+       "w": "with",
+       "t": 21.258
+      },
+      {
+       "w": "it",
+       "t": 21.455
+      },
+      {
+       "w": "restored,",
+       "t": 21.56
+      }
+     ]
+    },
+    {
+     "text": "the loss is zero.",
+     "start": 22.152,
+     "end": 23.313,
+     "words": [
+      {
+       "w": "the",
+       "t": 22.152
+      },
+      {
+       "w": "loss",
+       "t": 22.314
+      },
+      {
+       "w": "is",
+       "t": 22.605
+      },
+      {
+       "w": "zero.",
+       "t": 22.698
+      }
+     ]
     }
    ],
    "spoken": "Eviction is concurrent. A scanner thread, modelled on Linux's K swap D, places victims in a bounded buffer synchronised by two semaphores and a critical section, and a pool of compressor threads consumes them: the classic producer-consumer problem. <break time=\"0.6s\" /> Write-protecting a page before compression is what prevents a race. With that step removed, concurrent writes are lost; with it restored, the loss is zero.",
@@ -1693,39 +2742,278 @@
    ],
    "captions": [
     {
-     "text": "The same mechanism reproduces classical results on real faults.",
+     "text": "The same mechanism reproduces classical results on",
      "start": 0.0,
-     "end": 3.1
+     "end": 2.287,
+     "words": [
+      {
+       "w": "The",
+       "t": 0.0
+      },
+      {
+       "w": "same",
+       "t": 0.186
+      },
+      {
+       "w": "mechanism",
+       "t": 0.383
+      },
+      {
+       "w": "reproduces",
+       "t": 0.871
+      },
+      {
+       "w": "classical",
+       "t": 1.393
+      },
+      {
+       "w": "results",
+       "t": 1.846
+      },
+      {
+       "w": "on",
+       "t": 2.206
+      }
+     ]
     },
     {
-     "text": "Fife-oh, Clock and Random are compared on an identical workload.",
+     "text": "real faults.",
+     "start": 2.345,
+     "end": 3.1,
+     "words": [
+      {
+       "w": "real",
+       "t": 2.345
+      },
+      {
+       "w": "faults.",
+       "t": 2.577
+      }
+     ]
+    },
+    {
+     "text": "FIFO, Clock and Random are compared on",
      "start": 3.553,
-     "end": 7.256
+     "end": 5.875,
+     "words": [
+      {
+       "w": "FIFO,",
+       "t": 3.553
+      },
+      {
+       "w": "Clock",
+       "t": 4.203
+      },
+      {
+       "w": "and",
+       "t": 4.516
+      },
+      {
+       "w": "Random",
+       "t": 4.644
+      },
+      {
+       "w": "are",
+       "t": 5.062
+      },
+      {
+       "w": "compared",
+       "t": 5.283
+      },
+      {
+       "w": "on",
+       "t": 5.747
+      }
+     ]
     },
     {
-     "text": "Belady's anomaly appears:",
+     "text": "an identical workload.",
+     "start": 5.921,
+     "end": 7.256,
+     "words": [
+      {
+       "w": "an",
+       "t": 5.921
+      },
+      {
+       "w": "identical",
+       "t": 6.06
+      },
+      {
+       "w": "workload.",
+       "t": 6.571
+      }
+     ]
+    },
+    {
+     "text": "Bell-ah-dee's anomaly appears:",
      "start": 7.883,
-     "end": 9.799
+     "end": 9.799,
+     "words": [
+      {
+       "w": "Bell-ah-dee's",
+       "t": 7.883
+      },
+      {
+       "w": "anomaly",
+       "t": 8.638
+      },
+      {
+       "w": "appears:",
+       "t": 9.195
+      }
+     ]
     },
     {
-     "text": "under FIFO, four frames incur more faults than three.",
+     "text": "under FIFO, four frames incur more faults",
      "start": 10.426,
-     "end": 14.048
+     "end": 13.328,
+     "words": [
+      {
+       "w": "under",
+       "t": 10.426
+      },
+      {
+       "w": "FIFO,",
+       "t": 10.67
+      },
+      {
+       "w": "four",
+       "t": 11.68
+      },
+      {
+       "w": "frames",
+       "t": 11.947
+      },
+      {
+       "w": "incur",
+       "t": 12.341
+      },
+      {
+       "w": "more",
+       "t": 12.783
+      },
+      {
+       "w": "faults",
+       "t": 13.026
+      }
+     ]
+    },
+    {
+     "text": "than three.",
+     "start": 13.375,
+     "end": 14.048,
+     "words": [
+      {
+       "w": "than",
+       "t": 13.375
+      },
+      {
+       "w": "three.",
+       "t": 13.584
+      }
+     ]
     },
     {
      "text": "The advisor locates the thrashing point,",
      "start": 14.582,
-     "end": 16.638
+     "end": 16.638,
+     "words": [
+      {
+       "w": "The",
+       "t": 14.582
+      },
+      {
+       "w": "advisor",
+       "t": 14.745
+      },
+      {
+       "w": "locates",
+       "t": 15.14
+      },
+      {
+       "w": "the",
+       "t": 15.604
+      },
+      {
+       "w": "thrashing",
+       "t": 15.72
+      },
+      {
+       "w": "point,",
+       "t": 16.196
+      }
+     ]
     },
     {
-     "text": "and a column-major traversal produces sixty-four times more page faults than",
+     "text": "and a column-major traversal produces sixty-four times",
      "start": 17.09,
-     "end": 20.806
+     "end": 19.819,
+     "words": [
+      {
+       "w": "and",
+       "t": 17.09
+      },
+      {
+       "w": "a",
+       "t": 17.381
+      },
+      {
+       "w": "column-major",
+       "t": 17.473
+      },
+      {
+       "w": "traversal",
+       "t": 18.112
+      },
+      {
+       "w": "produces",
+       "t": 18.646
+      },
+      {
+       "w": "sixty-four",
+       "t": 19.087
+      },
+      {
+       "w": "times",
+       "t": 19.587
+      }
+     ]
     },
     {
-     "text": "a row-major one.",
-     "start": 20.84,
-     "end": 21.827
+     "text": "more page faults than a row-major one.",
+     "start": 19.877,
+     "end": 21.827,
+     "words": [
+      {
+       "w": "more",
+       "t": 19.877
+      },
+      {
+       "w": "page",
+       "t": 20.074
+      },
+      {
+       "w": "faults",
+       "t": 20.341
+      },
+      {
+       "w": "than",
+       "t": 20.666
+      },
+      {
+       "w": "a",
+       "t": 20.84
+      },
+      {
+       "w": "row-major",
+       "t": 20.91
+      },
+      {
+       "w": "one.",
+       "t": 21.374
+      }
+     ]
     }
    ],
    "spoken": "The same mechanism reproduces classical results on real faults. Fife-oh, Clock and Random are compared on an identical workload. Bell-ah-dee's anomaly appears: under fife-oh, four frames incur more faults than three. The advisor locates the thrashing point, and a column-major traversal produces sixty-four times more page faults than a row-major one.",
@@ -2095,29 +3383,198 @@
     },
     {
      "file": "clips-v2/scene5b.mp4",
-     "seconds": 10.8
+     "seconds": 10.833
     }
    ],
    "captions": [
     {
      "text": "Applied to a shop database,",
      "start": 0.0,
-     "end": 1.602
+     "end": 1.602,
+     "words": [
+      {
+       "w": "Applied",
+       "t": 0.0
+      },
+      {
+       "w": "to",
+       "t": 0.441
+      },
+      {
+       "w": "a",
+       "t": 0.569
+      },
+      {
+       "w": "shop",
+       "t": 0.65
+      },
+      {
+       "w": "database,",
+       "t": 0.975
+      }
+     ]
     },
     {
-     "text": "the library preserves an identical checksum while its memory is withdrawn.",
+     "text": "the library preserves an identical checksum while",
      "start": 1.765,
-     "end": 5.712
+     "end": 4.481,
+     "words": [
+      {
+       "w": "the",
+       "t": 1.765
+      },
+      {
+       "w": "library",
+       "t": 1.927
+      },
+      {
+       "w": "preserves",
+       "t": 2.345
+      },
+      {
+       "w": "an",
+       "t": 2.775
+      },
+      {
+       "w": "identical",
+       "t": 2.879
+      },
+      {
+       "w": "checksum",
+       "t": 3.413
+      },
+      {
+       "w": "while",
+       "t": 4.249
+      }
+     ]
     },
     {
-     "text": "Measured individually, batched eviction reduces system calls by about a quarter,",
+     "text": "its memory is withdrawn.",
+     "start": 4.516,
+     "end": 5.712,
+     "words": [
+      {
+       "w": "its",
+       "t": 4.516
+      },
+      {
+       "w": "memory",
+       "t": 4.667
+      },
+      {
+       "w": "is",
+       "t": 4.992
+      },
+      {
+       "w": "withdrawn.",
+       "t": 5.108
+      }
+     ]
+    },
+    {
+     "text": "Measured individually, batched eviction reduces system calls",
      "start": 6.2,
-     "end": 10.844
+     "end": 9.822,
+     "words": [
+      {
+       "w": "Measured",
+       "t": 6.2
+      },
+      {
+       "w": "individually,",
+       "t": 6.641
+      },
+      {
+       "w": "batched",
+       "t": 7.709
+      },
+      {
+       "w": "eviction",
+       "t": 8.104
+      },
+      {
+       "w": "reduces",
+       "t": 8.591
+      },
+      {
+       "w": "system",
+       "t": 9.16
+      },
+      {
+       "w": "calls",
+       "t": 9.555
+      }
+     ]
     },
     {
-     "text": "and prefetching adjacent pages halves the page faults.",
+     "text": "by about a quarter,",
+     "start": 9.868,
+     "end": 10.844,
+     "words": [
+      {
+       "w": "by",
+       "t": 9.868
+      },
+      {
+       "w": "about",
+       "t": 10.019
+      },
+      {
+       "w": "a",
+       "t": 10.228
+      },
+      {
+       "w": "quarter,",
+       "t": 10.321
+      }
+     ]
+    },
+    {
+     "text": "and prefetching adjacent pages halves the page",
      "start": 11.111,
-     "end": 14.861
+     "end": 14.083,
+     "words": [
+      {
+       "w": "and",
+       "t": 11.111
+      },
+      {
+       "w": "prefetching",
+       "t": 11.378
+      },
+      {
+       "w": "adjacent",
+       "t": 11.947
+      },
+      {
+       "w": "pages",
+       "t": 12.446
+      },
+      {
+       "w": "halves",
+       "t": 13.247
+      },
+      {
+       "w": "the",
+       "t": 13.665
+      },
+      {
+       "w": "page",
+       "t": 13.793
+      }
+     ]
+    },
+    {
+     "text": "faults.",
+     "start": 14.141,
+     "end": 14.861,
+     "words": [
+      {
+       "w": "faults.",
+       "t": 14.141
+      }
+     ]
     }
    ],
    "spoken": "Applied to a shop database, the library preserves an identical checksum while its memory is withdrawn. Measured individually, batched eviction reduces system calls by about a quarter, and prefetching adjacent pages halves the page faults.",
@@ -2370,44 +3827,268 @@
    "clips": [
     {
      "file": "clips-v2/scene6.mp4",
-     "seconds": 18.867
+     "seconds": 18.9
     }
    ],
    "captions": [
     {
-     "text": "The cache implements the Redis protocol over I/O completion ports,",
+     "text": "The cache implements the Redis protocol over",
      "start": 0.0,
-     "end": 3.471
+     "end": 2.09,
+     "words": [
+      {
+       "w": "The",
+       "t": 0.0
+      },
+      {
+       "w": "cache",
+       "t": 0.174
+      },
+      {
+       "w": "implements",
+       "t": 0.499
+      },
+      {
+       "w": "the",
+       "t": 0.987
+      },
+      {
+       "w": "Redis",
+       "t": 1.103
+      },
+      {
+       "w": "protocol",
+       "t": 1.347
+      },
+      {
+       "w": "over",
+       "t": 1.858
+      }
+     ]
     },
     {
-     "text": "so standard clients work unchanged.",
-     "start": 3.622,
-     "end": 5.55
+     "text": "I/O completion ports, so standard clients work unchanged.",
+     "start": 2.194,
+     "end": 5.55,
+     "words": [
+      {
+       "w": "I/O completion",
+       "t": 2.194
+      },
+      {
+       "w": "ports,",
+       "t": 2.984
+      },
+      {
+       "w": "so",
+       "t": 3.622
+      },
+      {
+       "w": "standard",
+       "t": 3.808
+      },
+      {
+       "w": "clients",
+       "t": 4.191
+      },
+      {
+       "w": "work",
+       "t": 4.574
+      },
+      {
+       "w": "unchanged.",
+       "t": 4.841
+      }
+     ]
     },
     {
      "text": "Under the same forty-megabyte limit as Redis,",
      "start": 6.002,
-     "end": 8.104
+     "end": 8.104,
+     "words": [
+      {
+       "w": "Under",
+       "t": 6.002
+      },
+      {
+       "w": "the",
+       "t": 6.246
+      },
+      {
+       "w": "same",
+       "t": 6.362
+      },
+      {
+       "w": "forty-megabyte",
+       "t": 6.594
+      },
+      {
+       "w": "limit",
+       "t": 7.256
+      },
+      {
+       "w": "as",
+       "t": 7.5
+      },
+      {
+       "w": "Redis,",
+       "t": 7.628
+      }
+     ]
     },
     {
-     "text": "it retained two point six times as many keys,",
+     "text": "it retained two point six times as",
      "start": 8.348,
-     "end": 10.774
+     "end": 10.019,
+     "words": [
+      {
+       "w": "it",
+       "t": 8.348
+      },
+      {
+       "w": "retained",
+       "t": 8.499
+      },
+      {
+       "w": "two",
+       "t": 8.882
+      },
+      {
+       "w": "point",
+       "t": 9.091
+      },
+      {
+       "w": "six",
+       "t": 9.346
+      },
+      {
+       "w": "times",
+       "t": 9.59
+      },
+      {
+       "w": "as",
+       "t": 9.95
+      }
+     ]
     },
     {
-     "text": "and sustained a hundred and twenty thousand requests per second against",
-     "start": 11.018,
-     "end": 13.804
+     "text": "many keys, and sustained a hundred and",
+     "start": 10.077,
+     "end": 12.016,
+     "words": [
+      {
+       "w": "many",
+       "t": 10.077
+      },
+      {
+       "w": "keys,",
+       "t": 10.298
+      },
+      {
+       "w": "and",
+       "t": 11.018
+      },
+      {
+       "w": "sustained",
+       "t": 11.227
+      },
+      {
+       "w": "a",
+       "t": 11.622
+      },
+      {
+       "w": "hundred",
+       "t": 11.691
+      },
+      {
+       "w": "and",
+       "t": 11.947
+      }
+     ]
     },
     {
-     "text": "thirty-eight thousand.",
-     "start": 13.851,
-     "end": 14.733
+     "text": "twenty thousand requests per second against thirty-eight",
+     "start": 12.051,
+     "end": 14.28,
+     "words": [
+      {
+       "w": "twenty",
+       "t": 12.051
+      },
+      {
+       "w": "thousand",
+       "t": 12.33
+      },
+      {
+       "w": "requests",
+       "t": 12.678
+      },
+      {
+       "w": "per",
+       "t": 13.061
+      },
+      {
+       "w": "second",
+       "t": 13.235
+      },
+      {
+       "w": "against",
+       "t": 13.549
+      },
+      {
+       "w": "thirty-eight",
+       "t": 13.851
+      }
+     ]
     },
     {
-     "text": "For incompressible data, Redis retains more.",
+     "text": "thousand.",
+     "start": 14.315,
+     "end": 14.733,
+     "words": [
+      {
+       "w": "thousand.",
+       "t": 14.315
+      }
+     ]
+    },
+    {
+     "text": "For incompressible data,",
      "start": 15.023,
-     "end": 17.369
+     "end": 16.103,
+     "words": [
+      {
+       "w": "For",
+       "t": 15.023
+      },
+      {
+       "w": "incompressible",
+       "t": 15.209
+      },
+      {
+       "w": "data,",
+       "t": 15.836
+      }
+     ]
+    },
+    {
+     "text": "Redis retains more.",
+     "start": 16.138,
+     "end": 17.369,
+     "words": [
+      {
+       "w": "Redis",
+       "t": 16.138
+      },
+      {
+       "w": "retains",
+       "t": 16.417
+      },
+      {
+       "w": "more.",
+       "t": 16.811
+      }
+     ]
     }
    ],
    "spoken": "The cache implements the Redis protocol over I O completion ports, so standard clients work unchanged. Under the same forty-megabyte limit as Redis, it retained two point six times as many keys, and sustained a hundred and twenty thousand requests per second against thirty-eight thousand. For incompressible data, Redis retains more.",
@@ -2758,47 +4439,245 @@
     {
      "text": "Correctness is verified by five test suites,",
      "start": 0.0,
-     "end": 2.218
+     "end": 2.218,
+     "words": [
+      {
+       "w": "Correctness",
+       "t": 0.0
+      },
+      {
+       "w": "is",
+       "t": 0.58
+      },
+      {
+       "w": "verified",
+       "t": 0.697
+      },
+      {
+       "w": "by",
+       "t": 1.08
+      },
+      {
+       "w": "five",
+       "t": 1.254
+      },
+      {
+       "w": "test",
+       "t": 1.533
+      },
+      {
+       "w": "suites,",
+       "t": 1.753
+      }
+     ]
     },
     {
-     "text": "and a one-hour soak test checked thirty-three million replies without a",
+     "text": "and a one-hour soak test checked thirty-three",
      "start": 2.357,
-     "end": 5.909
+     "end": 4.493,
+     "words": [
+      {
+       "w": "and",
+       "t": 2.357
+      },
+      {
+       "w": "a",
+       "t": 2.543
+      },
+      {
+       "w": "one-hour",
+       "t": 2.624
+      },
+      {
+       "w": "soak",
+       "t": 3.042
+      },
+      {
+       "w": "test",
+       "t": 3.332
+      },
+      {
+       "w": "checked",
+       "t": 3.669
+      },
+      {
+       "w": "thirty-three",
+       "t": 4.005
+      }
+     ]
     },
     {
-     "text": "single error.",
-     "start": 5.968,
-     "end": 6.629
+     "text": "million replies without a single error.",
+     "start": 4.54,
+     "end": 6.629,
+     "words": [
+      {
+       "w": "million",
+       "t": 4.54
+      },
+      {
+       "w": "replies",
+       "t": 4.876
+      },
+      {
+       "w": "without",
+       "t": 5.538
+      },
+      {
+       "w": "a",
+       "t": 5.886
+      },
+      {
+       "w": "single",
+       "t": 5.968
+      },
+      {
+       "w": "error.",
+       "t": 6.293
+      }
+     ]
     },
     {
      "text": "Testing also exposed a genuine deadlock,",
      "start": 7.082,
-     "end": 9.323
+     "end": 9.323,
+     "words": [
+      {
+       "w": "Testing",
+       "t": 7.082
+      },
+      {
+       "w": "also",
+       "t": 7.477
+      },
+      {
+       "w": "exposed",
+       "t": 7.744
+      },
+      {
+       "w": "a",
+       "t": 8.197
+      },
+      {
+       "w": "genuine",
+       "t": 8.324
+      },
+      {
+       "w": "deadlock,",
+       "t": 8.742
+      }
+     ]
     },
     {
      "text": "which is now resolved.",
      "start": 9.66,
-     "end": 10.739
+     "end": 10.739,
+     "words": [
+      {
+       "w": "which",
+       "t": 9.66
+      },
+      {
+       "w": "is",
+       "t": 9.892
+      },
+      {
+       "w": "now",
+       "t": 10.008
+      },
+      {
+       "w": "resolved.",
+       "t": 10.205
+      }
+     ]
     },
     {
      "text": "PageForge:",
      "start": 12.225,
-     "end": 12.945
+     "end": 12.945,
+     "words": [
+      {
+       "w": "PageForge:",
+       "t": 12.225
+      }
+     ]
     },
     {
      "text": "an operating system's memory manager,",
      "start": 13.084,
-     "end": 14.919
+     "end": 14.919,
+     "words": [
+      {
+       "w": "an",
+       "t": 13.084
+      },
+      {
+       "w": "operating",
+       "t": 13.235
+      },
+      {
+       "w": "system's",
+       "t": 13.677
+      },
+      {
+       "w": "memory",
+       "t": 14.071
+      },
+      {
+       "w": "manager,",
+       "t": 14.396
+      }
+     ]
     },
     {
      "text": "reimplemented and measured.",
      "start": 15.372,
-     "end": 16.66
+     "end": 16.66,
+     "words": [
+      {
+       "w": "reimplemented",
+       "t": 15.372
+      },
+      {
+       "w": "and",
+       "t": 16.08
+      },
+      {
+       "w": "measured.",
+       "t": 16.231
+      }
+     ]
     },
     {
      "text": "The code is available on GitHub.",
      "start": 17.194,
-     "end": 18.855
+     "end": 18.855,
+     "words": [
+      {
+       "w": "The",
+       "t": 17.194
+      },
+      {
+       "w": "code",
+       "t": 17.357
+      },
+      {
+       "w": "is",
+       "t": 17.554
+      },
+      {
+       "w": "available",
+       "t": 17.647
+      },
+      {
+       "w": "on",
+       "t": 18.054
+      },
+      {
+       "w": "GitHub.",
+       "t": 18.181
+      }
+     ]
     }
    ],
    "spoken": "Correctness is verified by five test suites, and a one-hour soak test checked thirty-three million replies without a single error. Testing also exposed a genuine deadlock, which is now resolved. <break time=\"0.6s\" /> PageForge: an operating system's memory manager, reimplemented and measured. The code is available on GitHub.",

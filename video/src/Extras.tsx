@@ -34,6 +34,7 @@ export const ZOOMS: Record<number, Zoom[]> = {
     { from: 'sixteen megabytes of data', fromOff: 0.5, to: 999, x: 780, y: 560, s: 1.8 },
   ],
   3: [
+    { from: 'A scanner thread', fromOff: 0.2, to: ['Write-protecting a page', 'The read-only lock'], toOff: -1.3, x: 1415, y: 500, s: 1.9 },
     { from: ['concurrent writes are lost', 'writes are lost'], fromOff: 0.2, to: ['Put it back', 'with it restored'], toOff: -0.6, x: 1180, y: 440, s: 1.55 },
     { from: ['the count is zero', 'the loss is zero'], fromOff: 0.2, to: 999, x: 1420, y: 420, s: 1.8 },
   ],

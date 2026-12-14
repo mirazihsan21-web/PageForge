@@ -19,7 +19,7 @@ TITLES_V2 = {1: 'A cache that never loses a key', 2: 'Mechanism: real page fault
              4: 'Classical results on real faults', 6: 'Performance against Redis', 7: 'Verification'}
 # spoken spelling -> written spelling, for captions
 WRITE = [('Virtual Alloc', 'VirtualAlloc'), ('Virtual Protect', 'VirtualProtect'), ('Virtual Free', 'VirtualFree'),
-         ('L Z 4', 'LZ4'), ('K swap D', 'kswapd'), ('Bell-ah-dee', 'Belady'), ('fife-oh', 'FIFO'),
+         ('L Z 4', 'LZ4'), ('Fife-oh', 'FIFO'), ('K swap D', 'kswapd'), ('Bell-ah-dee', 'Belady'), ('fife-oh', 'FIFO'),
          ('P F cache', 'pfcache'), ('I O completion', 'I/O completion')]
 
 
@@ -33,21 +33,31 @@ def captions(n):
     a = d['alignment']
     chars, st, en = a['characters'], a['character_start_times_seconds'], a['character_end_times_seconds']
     text = ''.join(chars)
-    # blank out break tags, keep indexes aligned
-    text = re.sub(r'<break[^>]*/>', lambda m: ' ' * len(m.group(0)), text)
-    words = [(m.group(0), st[m.start()], en[m.end() - 1]) for m in re.finditer(r'\S+', text)]
+    text = re.sub(r'<break[^>]*/>', lambda m: ' ' * len(m.group(0)), text)  # keep indexes aligned
+    words = [[m.group(0), st[m.start()], en[m.end() - 1]] for m in re.finditer(r'\S+', text)]
+    # merge spoken spellings ("Virtual Alloc", "L Z 4") into their written form, one caption word
+    merged, i = [], 0
+    while i < len(words):
+        for spoken, written in WRITE:
+            parts = spoken.split(' ')
+            k = len(parts)
+            seq = [w[0] for w in words[i:i + k]]
+            if len(seq) == k and seq[:-1] == parts[:-1] and re.sub(r'[^\w-]+$', '', seq[-1]) == parts[-1]:
+                tail = seq[-1][len(parts[-1]):]
+                merged.append([written + tail, words[i][1], words[i + k - 1][2]])
+                i += k
+                break
+        else:
+            merged.append(words[i]); i += 1
     out, cur = [], []
-    for i, w in enumerate(words):
+    for i, w in enumerate(merged):
         cur.append(w)
-        n_words = len(cur)
         ends = w[0][-1] in '.:;?!'
         comma = w[0][-1] == ','
-        gap = i + 1 < len(words) and words[i + 1][1] - w[2] > 0.35
-        if ends or (comma and n_words >= 5) or n_words >= 11 or gap or i + 1 == len(words):
-            s = ' '.join(x[0] for x in cur)
-            for a_, b_ in WRITE:
-                s = s.replace(a_, b_)
-            out.append({'text': s, 'start': round(cur[0][1], 3), 'end': round(cur[-1][2], 3)})
+        gap = i + 1 < len(merged) and merged[i + 1][1] - w[2] > 0.35
+        if ends or (comma and len(cur) >= 3) or len(cur) >= 7 or gap or i + 1 == len(merged):
+            out.append({'text': ' '.join(x[0] for x in cur), 'start': round(cur[0][1], 3), 'end': round(cur[-1][2], 3),
+                        'words': [{'w': x[0], 't': round(x[1], 3)} for x in cur]})
             cur = []
     return out
 

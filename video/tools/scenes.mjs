@@ -28,7 +28,7 @@ export const SCENES = {
       await h.sleep(200);
       await h.click('#cacheStart', 500);
       await h.waitText('#cacheStatus', /Running|running/);
-      await h.until('I fill it', -0.2);
+      await h.until('I fill it', -0.9);
       await h.click('#fillBtn');
       await h.until('then take the RAM away', -0.4);
       await h.select('#simFree', '40', 500);
@@ -89,14 +89,12 @@ export const SCENES = {
       await h.page.evaluate(() => document.querySelector('[data-stop="live"]').click());
       await h.tab('sabotage');
       await h.click('#sabForm button[type=submit]', 500);
-      await h.until('writes are lost', -0.2);
-      await h.point('#sabMap', 700, 0.5, 0.5);
-      await h.until('Put it back', -0.7);
-      await h.click('[data-stop="sab"]', 450);
-      await h.sleep(200);
-      await h.click('#sabForm label.check', 450);
-      await h.sleep(120);
-      await h.click('#sabForm button[type=submit]', 450);
+      await h.until('Put it back', -1.6);
+      await h.click('[data-stop="sab"]', 220);
+      await h.sleep(60);
+      await h.click('#sabForm label.check', 220);
+      await h.sleep(40);
+      await h.click('#sabForm button[type=submit]', 220);
       await h.sleep(400);
       await h.point('#sabCount', 700);
     },
@@ -111,19 +109,22 @@ export const SCENES = {
       await h.page.click('[data-bench="grid"]');
       await shown(h, '#advisor');
       await h.page.waitForFunction(() => !document.querySelector('[data-bench]').disabled, null, { timeout: 120000 });
+      await h.tab('belady');
+      await h.page.click('#beladyRun');
+      await h.page.waitForFunction(() => !document.querySelector('#beladyAll').disabled, null, { timeout: 60000 });
+      await h.page.click('#beladyAll');
+      await h.sleep(300);
       await h.tab('race');
     },
     async run(h) {
       await h.sleep(200);
       await h.click('#raceForm button[type=submit]', 500);
-      await h.until('race on the same program', 0.4);
+      await h.until('Clock and Random', 0);
       await h.point('#raceMaps', 800, 0.5, 0.5);
-      await h.until("Bell-ah-dee's anomaly", -0.6);
+      await h.until("Bell-ah-dee's anomaly", -1.3);
       await h.page.evaluate(() => document.querySelector('[data-stop="race"]').click());
-      await h.tab('belady');
-      await h.click('#beladyRun', 400);
-      await h.sleep(150);
-      await h.click('#beladyAll', 400);
+      await h.click('.tabs button[data-tab="belady"]', 350);
+      await h.point('#beladyOut', 700, 0.5, 0.3);
       await h.until('The advisor finds', -0.6);
       await h.tab('bench');
       await h.point('#adviceText', 700, 0.3, 0.5);
@@ -174,12 +175,15 @@ export const SCENES = {
 
   // Speed: Redis commands in the console (the comparison chart is drawn over the rest).
   6: {
-    async setup(h) { await h.tab('cache'); await stopCache(h); await h.page.evaluate(() => scrollTo(0, 0)); },
+    async setup(h) {
+      await h.tab('cache'); await stopCache(h); await h.page.evaluate(() => scrollTo(0, 0));
+      await h.page.click('#cacheStart');
+      await h.waitText('#cacheStatus', /Running|running/);
+      await h.sleep(1500);
+    },
     async run(h) {
       await h.sleep(200);
-      await h.click('#cacheStart', 500);
-      await h.waitText('#cacheStatus', /Running|running/);
-      await h.click('#cacheCli input[name=line]', 500);
+      await h.click('#cacheCli input[name=line]', 600);
       for (const cmd of ['SET user:1 "Alice"', 'GET user:1', 'PING']) {
         await h.page.keyboard.type(cmd, { delay: 45 });
         await h.page.keyboard.press('Enter');

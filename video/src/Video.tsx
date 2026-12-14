@@ -5,10 +5,13 @@ import manifestV2 from './manifest-v2.json';
 import { cameraTransform, Diagram, diagramWeight, phraseAt } from './Extras';
 
 export const FPS = 30;
-const TITLE = 4 * FPS;   // title card
+const TITLE = 3 * FPS;   // title card
 const END = 4 * FPS;     // end card
-const GAP = 12;          // frames of breathing room after each scene's clips
-const PROOF_TAIL = 2 * FPS;
+const GAP = 4;           // frames between scenes
+const PROOF_TAIL = Math.round(1.2 * FPS);
+// how long the picture stays after the voice ends, per scene (seconds)
+const HOLD: Record<number, number> = { 3: 2.2 };
+const REPO = 'github.com/mirazihsan21-web/PageForge';
 
 // Windows 11 look, same tokens as the dashboard
 const C = {
@@ -18,7 +21,7 @@ const C = {
 const FONT = '"Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", sans-serif';
 const TEXT = '"Segoe UI Variable Text", "Segoe UI", sans-serif';
 
-type Caption = { text: string; start: number; end: number };
+type Caption = { text: string; start: number; end: number; words: { w: string; t: number }[] };
 type Scene = { n: number; title: string; voice: string; voiceSeconds: number; clips: { file: string; seconds: number }[]; captions: Caption[]; spoken: string; starts: number[] };
 export type Version = 'v1' | 'v2';
 const SCENES: Record<Version, Scene[]> = { v1: manifestV1.scenes as Scene[], v2: manifestV2.scenes as Scene[] };
@@ -26,7 +29,8 @@ const scenes = SCENES.v1; // 7 scenes in both versions
 
 const sceneFrames = (s: Scene) => {
   const clips = s.clips.reduce((a, c) => a + Math.round(c.seconds * FPS), 0);
-  return (clips || Math.round(s.voiceSeconds * FPS) + PROOF_TAIL) + GAP;
+  const want = Math.round((s.voiceSeconds + (HOLD[s.n] ?? 0.8)) * FPS);
+  return (clips ? Math.min(clips, want) : Math.round(s.voiceSeconds * FPS) + PROOF_TAIL) + GAP;
 };
 export const totalFrames = (v: Version) => TITLE + SCENES[v].reduce((a, s) => a + sceneFrames(s), 0) + END;
 
@@ -47,12 +51,17 @@ const Logo: React.FC<{ size: number }> = ({ size }) => {
 
 const Captions: React.FC<{ s: Scene }> = ({ s }) => {
   const t = useCurrentFrame() / FPS;
-  const c = s.captions.find((x) => t >= x.start - 0.05 && t <= x.end + 0.25);
+  // a line appears as its first word is spoken; each word turns white when it is said
+  const c = s.captions.find((x, i) => t >= x.start - 0.08 && t < (s.captions[i + 1]?.start ?? x.end + 0.6) - 0.08);
   if (!c) return null;
   return (
     <div style={{ position: 'absolute', left: 0, right: 0, bottom: 46, display: 'flex', justifyContent: 'center' }}>
-      <div style={{ background: 'rgba(27,27,27,.86)', color: '#fff', fontFamily: TEXT, fontSize: 34, lineHeight: 1.3,
-        padding: '10px 22px', borderRadius: 8, maxWidth: 1500, textAlign: 'center' }}>{c.text}</div>
+      <div style={{ background: 'rgba(27,27,27,.86)', fontFamily: TEXT, fontSize: 36, lineHeight: 1.3,
+        padding: '10px 24px', borderRadius: 8, maxWidth: 1500, textAlign: 'center' }}>
+        {c.words.map((w, i) => (
+          <span key={i} style={{ color: t >= w.t - 0.04 ? '#FFFFFF' : 'rgba(255,255,255,.42)' }}>{w.w}{i + 1 < c.words.length ? ' ' : ''}</span>
+        ))}
+      </div>
     </div>
   );
 };
@@ -106,7 +115,8 @@ const EndCard: React.FC = () => {
       <div style={{ opacity: a, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26 }}>
         <Logo size={72} />
         <div style={{ fontFamily: FONT, fontSize: 84, fontWeight: 600, color: C.ink }}>PageForge</div>
-        <div style={{ fontFamily: TEXT, fontSize: 32, color: C.mute }}>Code, measurements and documentation on GitHub</div>
+        <div style={{ fontFamily: TEXT, fontSize: 32, color: C.mute }}>Code, measurements and documentation</div>
+        <div style={{ fontFamily: FONT, fontSize: 40, fontWeight: 600, color: C.accent, marginTop: 6 }}>{REPO}</div>
       </div>
     </AbsoluteFill>
   );
@@ -174,7 +184,7 @@ const Proof: React.FC<{ s: Scene }> = ({ s }) => {
     { at: ['Five test suites', 'Correctness is verified'], big: '5 test suites', small: '40 C++ test cases with about 96,000 checks, plus end-to-end tests over TCP for every command' },
     { at: ['A one-hour soak', 'a one-hour soak'], big: '33.4 million replies, 0 wrong', small: 'One hour of mixed traffic with real memory squeezes; no keys dropped, no leaked handles' },
     { at: ['and testing caught', 'Testing also exposed'], big: 'A real deadlock, fixed', small: 'Client and server waited on each other (circular wait). Each connection now receives and sends at the same time, and a test guards it' },
-    { at: ['The code is on GitHub', 'The code is available'], big: 'On GitHub', small: 'Code, measurements, design notes and a user guide' },
+    { at: ['The code is on GitHub', 'The code is available'], big: REPO, small: 'Code, measurements, design notes and a user guide' },
   ];
   const out = 1 - ease(f, sceneFrames(s) - GAP - 10, sceneFrames(s) - GAP);
   return (
@@ -219,7 +229,7 @@ const SceneView: React.FC<{ s: Scene }> = ({ s }) => {
           const d = Math.round(c.seconds * FPS), from = at;
           at += d;
           return (
-            <Sequence key={c.file} from={from} durationInFrames={i === s.clips.length - 1 ? d + GAP : d}>
+            <Sequence key={c.file} from={from} durationInFrames={i === s.clips.length - 1 ? Math.max(1, sceneFrames(s) - from) : d}>
               <OffthreadVideo src={staticFile(c.file)} muted />
             </Sequence>
           );
