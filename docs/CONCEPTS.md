@@ -1,0 +1,71 @@
+# Where each OS concept lives in the code
+
+Use this map in a viva: name the concept, open the file, and show the lines.
+
+| Concept | What PageForge does | Code |
+|---|---|---|
+| **Virtual address space: reserve vs commit** | Reserves the whole region with no memory behind it, then commits one 4 KB page at a time on demand. | `engine/src/vm/sys.cpp:27` (`reserve`), `:32` (`commit`), `:37` (`decommit`) |
+| **Page fault / trap handling** | A vectored exception handler is the first to see every access violation. It handles faults inside the region and passes all others on. | `engine/src/vm/pager.cpp:133` (install), `:181` (`veh_entry`), `:188` (`handle_fault`) |
+| **Demand paging** | A page gets RAM only when it is first touched. | `pager.cpp:259` onward, major-fault path |
+| **Major vs minor faults** | Major: the page's contents come back from the compressed store. Minor: the page is still in RAM and only its reference bit is set. | `pager.cpp:188` (`handle_fault`), `:467` (`on_ref_cleared`) |
+| **Memory protection** | `VirtualProtect` with NOACCESS (force a fault), READONLY (freeze during eviction) and READWRITE. | `sys.cpp:42`, `pager.cpp:386` |
+| **Page replacement: FIFO** | Queue in arrival order; evict the oldest. | `engine/src/vm/policy.cpp:30` |
+| **Page replacement: Clock (second chance)** | Circular list, a hand and reference bits. Referenced pages get their bit cleared and are skipped once. | `policy.cpp:56`, `pick_victim` at `:92` |
+| **Reference bits in software** | Clearing a bit makes the page NOACCESS; the next touch faults and sets the bit (Babaoglu & Joy, 1981). | `pager.cpp:467` (`on_ref_cleared`) |
+| **Page replacement: Random** | Uniform choice among resident pages. | `policy.cpp:132` |
+| **OPT (Belady's optimal)** | Evicts the page used furthest in the future, computed offline from the trace as a lower bound. | `policy.cpp:199` (`simulate_opt`) |
+| **Belady's anomaly** | FIFO with 1 2 3 4 1 2 5 1 2 3 4 5: 9 faults with 3 frames, 10 with 4, on real faults. | `engine/tests/test_pager.cpp` (first test), `main.cpp` `cmd_belady` |
+| **Thrashing and the working set** | The advisor finds the budget where runtime collapses and estimates Denning's working set W(t, τ). | `engine/src/bench/bench.cpp:60` (`advise`), `:33` (`working_set_size`) |
+| **Locality of reference** | Row-major vs column-major walk over a matrix with one row per page. | `engine/src/workloads/workload.cpp` (`MatrixGen`) |
+| **Threads** | Workload threads, a kswapd thread and a compressor pool, all Win32 threads via `std::thread`. | `engine/src/vm/kswapd.cpp:22` (`start_background`) |
+| **Producer–consumer / bounded buffer** | Two counting semaphores (free slots, full slots) plus a critical section. | `engine/src/vm/bounded_queue.hpp:23`, `push` `:39`, `pop` `:57` |
+| **Background reclaim with watermarks** | kswapd wakes below the low watermark and evicts until free frames reach the high watermark. | `kswapd.cpp:15` (`maybe_wake_kswapd_locked`), `:44` (`kswapd_loop`) |
+| **Direct reclaim** | If no frame is free, the faulting thread evicts a page itself. | `pager.cpp:278` |
+| **Mutual exclusion and condition variables** | An `SRWLOCK` guards the page table. Threads that find a page mid-eviction sleep on a `CONDITION_VARIABLE`. | `pager.cpp:226`, `:251` |
+| **Race conditions / TOCTOU** | Sabotage mode skips the read-only step and widens the window between snapshot and decommit, so writes are lost. | `pager.cpp:383` (`evict_page`), `:397` |
+| **Deadlock / livelock avoidance** | Per-thread re-entry flag; a guard stops one instruction that faults forever on two pages; a minimum of 8 frames. | `pager.cpp:196`, `:204`; `main.cpp:232` (self-test) |
+| **Memory compression** | LZ4 on every evicted page, zero pages stored as nothing, raw copy if a page does not compress. | `engine/src/vm/store.cpp:186` (`put`), `:223` (`take`) |
+| **Slab allocation and fragmentation** | Compressed pages have odd sizes, and every fault frees one while every eviction allocates another. In a general Windows heap that left about 20 MB of gaps around 20 MB of data. `BlockPool` puts similar sizes together in 64 KB spans, fills the lowest spans first so the others empty, and gives empty ones back (the idea behind Linux's `zsmalloc`). | `store.cpp:64` (`alloc`), `:99` (`free`) |
+| **Compaction (external fragmentation)** | When the mix of sizes changes, spans stay half empty. A background thread moves blocks from the emptiest spans into gaps in the others and returns the empty spans to Windows, updating the page table under the lock. | `store.cpp:125` (`begin_compact`), `pager.cpp:665` (`compact_store`) |
+| **Multi-level page table** | Where each evicted page went is kept in a two-level table. A leaf exists only once a page in its range has been evicted, so reserving 2 GB of address space costs almost no RAM. | `pager.hpp:189` |
+| **System calls and their cost** | Every memory call is counted; the latency bench times one fault end to end; vmscale shows the kernel serialising address-space changes. | `sys.cpp`, `bench.cpp:207` (`bench_latency`), `:296` (`bench_vmscale`) |
+| **OS accounting** | `GetProcessMemoryInfo` (PrivateUsage, PageFaultCount) proves the budget is real. | `engine/src/telemetry/telemetry.cpp:107` |
+| **Timing** | `QueryPerformanceCounter` for every latency figure. | `engine/src/common.hpp` |
+
+## Optimization (the optimizer layer)
+
+| Concept | What PageForge does | Where |
+|---|---|---|
+| **Prefetching / fault-around (readahead)** | Detects in-order faults per thread; the window doubles 4 → 32 pages; all of them are committed with one `VirtualAlloc`. Only pages the thread owns are prefetched. | `engine/src/vm/pager.cpp:259` |
+| **Batched eviction (syscall merging)** | Direct reclaim evicts 16 victims at once; contiguous runs share one `VirtualProtect` and one `VirtualFree`. | `pager.cpp:414` (`evict_many`) |
+| **Incompressible-page hint** | A page LZ4 could not shrink is stored raw for its next 7 evictions without retrying. | `pager.cpp:368` (`should_compress`) |
+| **Page-fault-frequency control (self-tuning RAM)** | Measures useful work per fault every 100 ms; shrinks the RAM limit while that costs no speed, undoes a shrink that hurts, keeps a grow only if it helps. | `pager.cpp:495` (`tuner_loop`) |
+| **Memory pressure (automatic mode)** | Reads free RAM with `GlobalMemoryStatusEx` every 50 ms (and at once when signalled with an event); with plenty free it commits everything up front (zero faults); when RAM is tight it lowers the frame cap and evicts in chunks of 64; when RAM returns it raises the cap. | `engine/src/lib/memory.cpp` (`monitor_loop`), `engine/src/vm/pager.cpp` (`set_cap`, `prefault_all`, `evict_down_to`) |
+| **Measuring an optimization fairly** | Same program, same seed, same RAM cap; a checksum proves the answer is identical; the ladder adds one change at a time. | `engine/examples/productdb.cpp` |
+
+## The cache server (the product)
+
+| Concept | What pfcache does | Code |
+|---|---|---|
+| **Sockets and system calls** | Winsock `socket` / `bind` / `listen` / `accept` / `recv` / `send`. `SO_EXCLUSIVEADDRUSE` makes a second server on the same port fail instead of sharing it. | `engine/src/cache/server.cpp:585` (`run`), `:629` (`accept`) |
+| **I/O completion ports (IOCP)** | The default network model. A pool of worker threads (one per CPU core) waits in `GetQueuedCompletionStatus` on one completion port. Each connection is a small state machine with three OVERLAPPED slots: a receive, a send and a batch at the data thread can all be in flight at once. Their completions may arrive on different workers, so a per-connection slim reader/writer lock (`SRWLOCK`) guards the state, and a count of operations in flight decides when the last one may free the connection. **Zero-byte receives** mean an idle connection pins no buffer; the worker reads with non-blocking `recv` into its own buffer. Replies are sent straight away, and only a full socket buffer falls back to an overlapped `WSASend`. | `server.cpp:525` (`worker_loop`), `:458` (`step`), `:319` (`drain`) |
+| **Deadlock by circular wait (found and fixed)** | A client that writes a long pipeline before reading (redis-py's `pipeline()`) blocks once the server's replies fill its receive buffer, while the server waited for that send to finish before reading more: each side held a full buffer and waited for the other, the classic circular wait. Both network models were affected. The fix removes hold-and-wait: reading never waits for sending (replies queue in memory, up to 1 GB per client, past which the client is disconnected, as Redis does). Found by the hash benchmark; guarded by a test that sends 100,000 commands before reading any reply. | `server.cpp:458` (`step`), `:44` (`kMaxPendingOutput`), `tests/cache_integration.py` (`test_clients`) |
+| **Thread per client** | The other model, `--io threads`: each connection gets its own thread, which blocks in `recv`. Replies go out with an overlapped `WSASend` that usually completes at once; when it cannot, the thread waits on two events with `WaitForMultipleObjects` (send done, or data arrived), so it keeps reading. Simple, but each idle client costs a thread and its stack. | `server.cpp:335` (`client_loop`) |
+| **Producer–consumer** | Network threads put batches of commands in a queue guarded by a mutex and a condition variable; one data thread takes them in arrival order. It signals each finished batch with the client thread's auto-reset event (threads mode) or by posting a completion packet to the port (`PostQueuedCompletionStatus`, IOCP mode). | `server.cpp:89` (`enqueue`), `:98` (`finish`), `:225` (`data_loop`) |
+| **Avoiding locks by ownership** | Only the data thread touches the keyspace and the paged memory, as in Redis. It also runs the per-connection commands (AUTH, HELLO, MULTI/EXEC, QUIT), so replies always come back in order. The data needs no locks, and every page fault happens on one thread. | `server.cpp:107` (`command`), `:225` |
+| **Protocol parsing with partial reads** | TCP delivers bytes in arbitrary pieces; the RESP parser keeps what it has and resumes. It is tested by feeding one byte at a time. | `engine/src/cache/resp.cpp:40` |
+| **Memory allocator** | Size classes with free lists, 256 KB chunks from a bump pointer, and best-fit page runs for large values, all inside the paged region. | `engine/src/cache/arena.cpp:59` (`alloc`), `:104` (`free`) |
+| **Returning memory to the OS** | A freed large value is decommitted at once and its compressed copy dropped (like `madvise(MADV_DONTNEED)`). | `engine/src/vm/pager.cpp:679` (`discard`) |
+| **Prefaulting** | When RAM is plentiful, new arena space is committed in one `VirtualAlloc` instead of one fault per page. | `pager.cpp:636` (`prefault_range`) |
+| **Memory pressure from the OS** | `GlobalMemoryStatusEx` free RAM minus a reserve becomes the RAM budget; a shortfall below the reserve shrinks the budget. | `engine/src/lib/memory.cpp:117` (`compute_budget`) |
+| **Admission control** | Writes are checked against the budget at once, not only by the 50 ms monitor, so a fast writer cannot run far past it. | `memory.cpp:147` (`enforce`), `keyspace.cpp:167` (`set_value`) |
+| **LRU replacement (for keys)** | A doubly linked list moves keys to the front on access. Only an explicit `--maxmemory` drops keys from the back. | `engine/src/cache/keyspace.cpp:93` (`find`), `:118` (`evict_one`), `memory.cpp:161` (`shed_bytes`) |
+| **Timers / expiry** | TTLs live in an ordered set; expired keys go when read or in the background sweep every 50 ms. | `keyspace.cpp:229` (`housekeeping`) |
+| **Services and the Service Control Manager** | `pfcache service install` registers it with `CreateService` (auto start, restart-on-failure actions). Windows starts it with `service run`: `StartServiceCtrlDispatcher` gives the SCM a thread, whose control handler turns STOP into the same `Server::stop` that Ctrl+C uses, and the service reports each state change (start pending, running, stopped) with `SetServiceStatus`. | `engine/apps/pfcache.cpp:286` (`svc_main`), `:272` (`svc_control`), `:472` (`CreateServiceA`) |
+| **Crash-consistent files (atomic rename)** | A snapshot goes to `FILE.tmp`, is forced to the disk with `FlushFileBuffers`, then replaces the old file with `MoveFileExW(..., MOVEFILE_REPLACE_EXISTING \| MOVEFILE_WRITE_THROUGH)`. A crash at any moment leaves a complete old or new snapshot. | `engine/src/cache/snapshot.cpp:116` (`save_snapshot`), `:219` (flush), `:229` (rename) |
+| **File I/O and the page cache** | Sequential `CreateFile` / `WriteFile` / `ReadFile` with `FILE_FLAG_SEQUENTIAL_SCAN`. A plain `WriteFile` only reaches Windows' file cache; `FlushFileBuffers` is what makes the data durable (the measured flush is 19–47 ms of a 184–336 ms save). | `snapshot.cpp:116`, `:251` (`load_snapshot`) |
+| **Producer–consumer for disk I/O** | The data thread encodes 1 MB chunks and a writer thread writes them, through the same semaphore bounded buffer the pager uses, so CPU work and disk writes overlap. | `snapshot.cpp:137` (writer thread), `engine/src/vm/bounded_queue.hpp` |
+| **Integrity checks** | A CRC-32 over every record detects damaged or truncated files; a bad file is renamed to `FILE.bad`, never half-loaded. | `snapshot.cpp:44` (`crc32`), `:251` |
+| **A second data type (hashes)** | A key holds a string or a hash. A hash's field names live in ordinary memory (a hash table per key); its field values live in the paged arena, so cold fields are compressed like any value. String commands answer `WRONGTYPE` for a hash, and hash commands for a string, as Redis does. | `keyspace.cpp:730` (`hash_key`), `:752` (`hash_put`), `:861` (`exec_hash`) |
+| **Eviction must not tear an object** | Making room for a new field may evict least-recently-used keys, but never the hash being written: that key is pinned meanwhile, so a hash is always evicted whole. A test fills 36 MB of hashes into 16 MB and checks that every kept hash has all its fields. | `keyspace.cpp:118` (`evict_one`), `:752` |
+| **Least privilege** | The service runs as the built-in *LocalService* account, not SYSTEM. Its log folder gets an explicit access list (SDDL): SYSTEM and Administrators full, LocalService modify, Users read. | `pfcache.cpp:341` (`make_log_dir`) |

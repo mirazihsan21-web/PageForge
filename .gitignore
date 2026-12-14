@@ -1,0 +1,13 @@
+engine/build/
+recordings/
+node_modules/
+*.exe
+*.obj
+dist/
+soak.log
+video/out/
+video/raw/
+video/check/
+video/public/
+video/samples/
+__pycache__/

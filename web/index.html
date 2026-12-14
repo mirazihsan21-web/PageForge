@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageForge: compressed memory for Windows programs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='1' y='1' width='12' height='12' rx='2' fill='%23F2C14E'/%3E%3Crect x='15' y='1' width='12' height='12' rx='2' fill='%232BB3A0'/%3E%3Crect x='1' y='15' width='12' height='12' rx='2' fill='%234F62A3'/%3E%3Crect x='15' y='15' width='12' height='12' rx='2' fill='%231C2649'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="rail" aria-label="Experiments">
+    <div class="brand">
+      <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+        <rect x="1" y="1" width="12" height="12" rx="2" fill="var(--s-resident)"/>
+        <rect x="15" y="1" width="12" height="12" rx="2" fill="var(--s-compressed)"/>
+        <rect x="1" y="15" width="12" height="12" rx="2" fill="var(--s-zero)"/>
+        <rect x="15" y="15" width="12" height="12" rx="2" fill="var(--s-untouched)" stroke="var(--line)"/>
+      </svg>
+      <div>
+        <strong>PageForge</strong>
+        <span>Compressed memory for Windows</span>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="cache" aria-selected="true">Cache server</button>
+      <button role="tab" data-tab="opt">Optimizer</button>
+      <p class="tab-group">How it works (lab)</p>
+      <button role="tab" data-tab="live">Live paging</button>
+      <button role="tab" data-tab="race">Policy race</button>
+      <button role="tab" data-tab="belady">Belady's anomaly</button>
+      <button role="tab" data-tab="sabotage">Sabotage</button>
+      <button role="tab" data-tab="bench">Benchmarks &amp; advisor</button>
+      <button role="tab" data-tab="replay">Replay</button>
+    </div>
+    <div class="rail-foot">
+      <button id="tourBtn" class="btn wide">Tour the lab</button>
+      <button id="introBtn" class="btn wide">What is this project?</button>
+      <p id="engineState" class="engine-state">Checking engine…</p>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ======================= LIVE ======================= -->
+    <!-- ======================= OPTIMIZER ======================= -->
+    <section class="tab" id="tab-cache" role="tabpanel">
+      <header class="tab-head">
+        <h1>Cache server</h1>
+        <p>A Redis-compatible cache that compresses values nobody is reading instead of deleting them. Every number is measured live. <button type="button" class="about" data-learn="about-cache">About this screen</button></p>
+      </header>
+      <form class="controls" id="cacheForm">
+        <label>Port <input type="number" name="port" value="6379" min="1" max="65535" class="num-in"></label>
+        <label>Most RAM it may use
+          <select name="maxmemory">
+            <option value="">No limit: free RAM decides</option>
+            <option value="64mb">64 MB</option>
+            <option value="128mb">128 MB</option>
+            <option value="512mb">512 MB</option>
+            <option value="2gb">2 GB</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn primary" id="cacheStart">Start the cache</button>
+          <button type="button" class="btn" id="cacheStop">Stop</button>
+        </div>
+        <p class="progress" id="cacheStatus">Not running.</p>
+      </form>
+
+      <dl class="hero-figs cache-figs">
+        <div><dt>Keys stored</dt><dd id="cKeys">–</dd></div>
+        <div><dt>RAM it uses</dt><dd id="cUsed">–</dd></div>
+        <div><dt>A plain cache would use</dt><dd id="cPlain">–</dd></div>
+        <div><dt>State</dt><dd id="cState">–</dd></div>
+        <div><dt>Requests per second</dt><dd id="cOps">–</dd></div>
+        <div><dt>Reads that found their key</dt><dd id="cHit">–</dd></div>
+      </dl>
+
+      <div class="cache-grid">
+        <div class="panel" data-learn="cacheram">
+          <div class="panel-head"><h2>RAM over time</h2><button class="info" aria-label="Explain the RAM chart">i</button></div>
+          <div class="chart" id="cacheChart"></div>
+          <p class="note" id="cacheNote">Start the cache, then fill it with data.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Try it: type a command</h2></div>
+          <form id="cacheCli" class="cli">
+            <input name="line" autocomplete="off" spellcheck="false" placeholder="SET greeting &quot;hello&quot;   or   GET greeting   or   INFO memory" aria-label="Command">
+            <button class="btn" type="submit">Send</button>
+          </form>
+          <pre class="cli-out" id="cliOut" aria-live="polite"></pre>
+        </div>
+      </div>
+
+      <div class="cache-grid">
+        <div class="panel">
+          <div class="panel-head"><h2>1. Load it with data</h2></div>
+          <div class="tool-row">
+            <label>Keys <select id="fillKeys"><option value="50000">50,000</option><option value="100000" selected>100,000</option><option value="300000">300,000</option></select></label>
+            <label>Each value <select id="fillSize"><option value="1000" selected>1 KB</option><option value="4000">4 KB</option></select></label>
+            <label>Kind <select id="fillKind"><option value="text" selected>Text (like JSON)</option><option value="random">Random bytes (cannot compress)</option></select></label>
+          </div>
+          <div class="tool-row">
+            <button class="btn primary" type="button" id="fillBtn">Fill</button>
+            <button class="btn" type="button" id="verifyBtn">Check every value</button>
+            <button class="btn" type="button" id="benchBtn">Speed test</button>
+          </div>
+          <p class="tool-out" id="toolOut">Fill writes values made from each key's number, so "Check every value" can compare every byte later.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>2. Take RAM away</h2></div>
+          <p class="note tight">Pretend another program needs the RAM, and watch the cache shrink.</p>
+          <div class="tool-row">
+            <label>Free RAM left for the cache <select id="simFree"><option value="0">All of it (no pressure)</option><option value="64">64 MB</option><option value="40" selected>40 MB</option><option value="24">24 MB</option><option value="12">12 MB (less than the compressed data)</option></select></label>
+            <button class="btn" type="button" id="simBtn">Apply</button>
+          </div>
+          <p class="note tight">Or put the whole PC under <b>real</b> pressure: <b>pfhog</b> takes most of this computer's free RAM for 20 seconds.</p>
+          <div class="tool-row">
+            <button class="btn" type="button" id="hogBtn">Take real RAM for 20 s</button>
+          </div>
+          <p class="tool-out" id="pressOut"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-opt" role="tabpanel" hidden>
+      <header class="tab-head">
+        <h1>Optimizer</h1>
+        <p>A real shop database runs on plain memory and on PageForge while another program takes the RAM away. <button type="button" class="about" data-learn="about-opt">About this screen</button></p>
+      </header>
+      <form class="controls" id="optForm">
+        <label>Free RAM when it gets tight: <span class="val" data-for="free"></span>
+          <input type="range" name="free" min="24" max="96" step="8" value="32">
+        </label>
+        <label class="check"><input type="checkbox" name="squeeze" checked> Another program takes the RAM during orders and reports</label>
+        <details class="more">
+          <summary>More settings</summary>
+          <div class="more-body">
+            <label>Products <select name="records"><option value="500000">500,000 (31 MB)</option><option value="1000000" selected>1 million (61 MB)</option><option value="2000000">2 million (122 MB)</option></select></label>
+            <label>Orders for old products <select name="cold"><option value="1">1% (most orders hit new arrivals)</option><option value="10" selected>10%</option><option value="25">25%</option></select></label>
+            <label>Which page to move out <select name="policy"><option value="clock" selected>Clock</option><option value="fifo">FIFO</option></select></label>
+          </div>
+        </details>
+        <div class="actions">
+          <button type="submit" class="btn primary">Run</button>
+          <button type="button" class="btn" id="optLadder">What each optimization adds</button>
+          <button type="button" class="btn" data-stop="opt">Stop</button>
+        </div>
+        <p class="progress" id="optProgress"></p>
+      </form>
+
+      <div class="opt-grid">
+        <div class="panel" data-learn="optram">
+          <div class="panel-head"><h2>RAM the program holds, over time</h2><button class="info" aria-label="Explain the RAM chart">i</button></div>
+          <div class="chart" id="optChart"></div>
+          <p class="note" id="optPhase">Each run: load → orders → reports → restock → verify.</p>
+        </div>
+        <div class="panel map-panel" data-learn="pagemap">
+          <div class="panel-head"><h2>The table, page by page</h2><button class="info" aria-label="Explain the page map">i</button></div>
+          <div class="map-wrap small">
+            <canvas class="pagemap" id="optMap" aria-label="Page state map of the product table"></canvas>
+            <div class="map-empty" id="optEmpty"><p>Press <b>Run</b>.<br>Purple squares appear when PageForge compresses pages.</p></div>
+          </div>
+          <ul class="legend" id="optLegend"></ul>
+        </div>
+      </div>
+
+      <div class="panel" id="optResults" hidden>
+        <div class="panel-head"><h2>Results</h2></div>
+        <p class="conclusion" id="optConclusion"></p>
+        <div class="scroll-x"><table class="results" id="optTable"></table></div>
+        <p class="note">RAM = pages in RAM + their compressed copies. "Stayed within free RAM" compares the RAM held with the RAM that was free at each moment. Same checksum = the program computed exactly the same data.</p>
+      </div>
+
+      <div class="panel" id="optLadderOut" hidden>
+        <div class="panel-head"><h2>What each optimization adds</h2></div>
+        <p class="conclusion" id="ladderConclusion"></p>
+        <div class="scroll-x"><table class="results" id="ladderTable"></table></div>
+        <p class="note">Each row adds one change to the row above, with the same program and a fixed 16 MB limit for pages in RAM, so the steps can be compared. <b>v1 pager</b> is PageForge as first built. <b>Batch evict</b> moves 16 pages out at a time, so neighbours share system calls. <b>Skip raw</b> remembers pages that did not compress and stops retrying them. <b>Prefetch</b> notices in-order reading and brings the next pages in early. <b>Auto-tune</b> gives back RAM that does not make the program faster, at a small cost in speed.<br>Times on a laptop vary by 10-20% from run to run (other programs, CPU boost), so judge time on repeated runs; fault and system-call counts are exact. Skip raw only helps data that does not compress (images, encrypted data): this table compresses, so its time difference is noise.</p>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-live" role="tabpanel" hidden>
+      <header class="tab-head">
+        <h1>Live paging</h1>
+        <p>A program works on 16 MB of data with only 2 MB of RAM. Each square is one 4 KB page of its memory. <button type="button" class="about" data-learn="about-live">About this screen</button></p>
+      </header>
+      <form class="controls" id="liveForm">
+        <label>What the program does
+          <select name="workload">
+            <option value="phase" selected>Works on one area, then moves on</option>
+            <option value="hotcold">Uses a few pages much more than others</option>
+            <option value="random">Jumps around at random</option>
+            <option value="seq">Reads everything in order</option>
+          </select>
+        </label>
+        <label>RAM allowed: <span class="val" data-for="frames"></span>
+          <input type="range" name="frames" min="64" max="2048" step="64" value="512">
+        </label>
+        <label>Which page to move out
+          <select name="policy"><option value="clock" selected>Clock (skip recently used)</option><option value="fifo">FIFO (oldest first)</option><option value="random">Random</option></select>
+        </label>
+        <details class="more">
+          <summary>More settings</summary>
+          <div class="more-body">
+            <label>Data size <select name="pages"><option value="1024">4 MB (1,024 pages)</option><option value="4096" selected>16 MB (4,096 pages)</option></select></label>
+            <label>Program threads <select name="threads"><option selected>1</option><option>2</option><option>4</option></select></label>
+            <label>Background helper threads <select name="compressors"><option value="0" selected>None</option><option>1</option><option>2</option><option>4</option></select></label>
+            <label class="check"><input type="checkbox" name="compress" checked> Compress pages (LZ4)</label>
+          </div>
+        </details>
+        <div class="actions">
+          <button type="submit" class="btn primary">Start</button>
+          <button type="button" class="btn" data-stop="live">Stop</button>
+        </div>
+      </form>
+
+      <div class="live-grid">
+        <div class="panel map-panel" data-learn="pagemap">
+          <div class="panel-head"><h2>The program's memory, page by page</h2><button class="info" aria-label="Explain the page map">i</button></div>
+          <div class="map-wrap">
+            <canvas class="pagemap" id="liveMap" aria-label="Page state map"></canvas>
+            <div class="map-empty" id="liveEmpty"><p>Press <b>Start</b> to run the program.<br>The squares will light up as it uses memory.</p></div>
+          </div>
+          <ul class="legend" id="liveLegend"></ul>
+          <p class="status-line" id="liveStatus">Nothing running yet.</p>
+        </div>
+        <div class="side">
+          <dl class="hero-figs">
+            <div><dt>Data the program is using</dt><dd id="hUsed">–</dd></div>
+            <div><dt>RAM it is allowed</dt><dd id="hRam">–</dd></div>
+            <div><dt>Pages brought back per second</dt><dd id="hFaults">–</dd></div>
+            <div><dt>Compression shrinks pages by</dt><dd id="hRatio">–</dd></div>
+          </dl>
+          <div class="panel" data-learn="memproof">
+            <div class="panel-head"><h2>Is it real? Memory Windows charges us</h2><button class="info" aria-label="Explain the memory proof">i</button></div>
+            <div class="chart" id="memChart"></div>
+          </div>
+        </div>
+      </div>
+
+      <details class="tech">
+        <summary>Technical details: fault timing, compression, threads, system calls</summary>
+        <div class="tech-grid">
+          <div class="panel" data-learn="faults">
+            <div class="panel-head"><h2>Page faults</h2><button class="info" aria-label="Explain page faults">i</button></div>
+            <dl class="figures">
+              <div><dt>Major per second</dt><dd id="lMajor">–</dd></div>
+              <div><dt>Minor per second</dt><dd id="lMinor">–</dd></div>
+              <div><dt>Time per fault (median)</dt><dd id="lP50">–</dd></div>
+              <div><dt>Time per fault (slowest 1%)</dt><dd id="lP99">–</dd></div>
+            </dl>
+          </div>
+          <div class="panel" data-learn="compression">
+            <div class="panel-head"><h2>Compressed store</h2><button class="info" aria-label="Explain compression">i</button></div>
+            <dl class="figures">
+              <div><dt>Ratio</dt><dd id="lRatio">–</dd></div>
+              <div><dt>Pages stored</dt><dd id="lStored">–</dd></div>
+              <div><dt>Bytes used</dt><dd id="lBytes">–</dd></div>
+              <div><dt>All-zero pages (stored free)</dt><dd id="lZero">–</dd></div>
+            </dl>
+          </div>
+          <div class="panel" data-learn="threads">
+            <div class="panel-head"><h2>Threads &amp; queue</h2><button class="info" aria-label="Explain threads and the queue">i</button></div>
+            <div class="meter"><span>Eviction queue</span><div class="bar"><i id="lQueueBar"></i></div><b id="lQueue">–</b></div>
+            <div class="meter"><span>Busy helpers</span><div class="bar"><i id="lBusyBar"></i></div><b id="lBusy">–</b></div>
+            <dl class="figures small">
+              <div><dt>Evicted by the program's thread</dt><dd id="lDirect">–</dd></div>
+              <div><dt>Evicted by helper threads</dt><dd id="lAsync">–</dd></div>
+            </dl>
+          </div>
+          <div class="panel" data-learn="syscalls">
+            <div class="panel-head"><h2>System calls</h2><button class="info" aria-label="Explain the system calls">i</button></div>
+            <table class="syscalls"><tbody id="lSys"></tbody></table>
+          </div>
+          <div class="panel wide" data-learn="faults">
+            <div class="panel-head"><h2>Faults per second</h2><button class="info" aria-label="Explain page faults">i</button></div>
+            <div class="chart" id="faultChart"></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ======================= RACE ======================= -->
+    <section class="tab" id="tab-race" role="tabpanel" hidden>
+      <header class="tab-head">
+        <h1>Policy race</h1>
+        <p>Three page-replacement rules run the same program side by side. Fewer pages brought back is better. <button type="button" class="about" data-learn="about-race">About this screen</button></p>
+      </header>
+      <form class="controls" id="raceForm">
+        <label>What the program does
+          <select name="workload"><option value="hotcold" selected>Uses a few pages much more than others</option><option value="phase">Works on one area, then moves on</option><option value="random">Jumps around at random</option></select>
+        </label>
+        <label>RAM allowed: <span class="val" data-for="frames"></span>
+          <input type="range" name="frames" min="128" max="2048" step="128" value="768">
+        </label>
+        <label>Length <select name="accesses"><option value="400000">Short</option><option value="1000000" selected>Medium</option><option value="2000000">Long</option></select></label>
+        <div class="actions">
+          <button type="submit" class="btn primary">Start the race</button>
+          <button type="button" class="btn" data-stop="race">Stop</button>
+        </div>
+      </form>
+      <div class="race-maps" id="raceMaps"></div>
+      <div class="chart-row">
+        <div class="panel" data-learn="opt">
+          <div class="panel-head"><h2>Result: pages brought back (fewer is better)</h2><button class="info" aria-label="Explain OPT">i</button></div>
+          <div id="raceResult" class="hbars"><p class="empty">Press Start the race to compare the three rules.</p></div>
+        </div>
+        <div class="panel" data-learn="race">
+          <div class="panel-head"><h2>As the run goes on</h2><button class="info" aria-label="Explain the race">i</button></div>
+          <div class="chart" id="raceChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= BELADY ======================= -->
+    <section class="tab" id="tab-belady" role="tabpanel" hidden>
+      <header class="tab-head">
+        <h1>Belady's anomaly</h1>
+        <p>With the FIFO rule, more memory can mean more page faults: 3 slots give 9 faults, 4 slots give 10. <button type="button" class="about" data-learn="about-belady">About this screen</button></p>
+      </header>
+      <div class="controls">
+        <div class="actions start">
+          <button class="btn primary" id="beladyRun">Run it</button>
+          <button class="btn" id="beladyStep" disabled>Next step</button>
+          <button class="btn" id="beladyAll" disabled>Show all steps</button>
+        </div>
+      </div>
+      <div class="belady" id="beladyOut"><p class="empty">Press Run it, then Next step to follow it one page at a time.</p></div>
+      <div class="panel callout" data-learn="belady">
+        <div class="panel-head"><h2>Why does this happen?</h2><button class="info" aria-label="Explain Belady's anomaly">i</button></div>
+        <p>FIFO throws out the page that arrived first, even if it is about to be used again. With 4 slots the timing shifts so that pages 1 and 2 are thrown out just before they are needed. Smarter rules (LRU, OPT) can never do this, because with more memory they always keep everything they kept before, plus more.</p>
+      </div>
+    </section>
+
+    <!-- ======================= SABOTAGE ======================= -->
+    <section class="tab" id="tab-sabotage" role="tabpanel" hidden>
+      <header class="tab-head">
+        <h1>Sabotage</h1>
+        <p>Remove the lock that makes moving pages out safe, and watch writes get lost: a race condition you can see. <button type="button" class="about" data-learn="about-sabotage">About this screen</button></p>
+      </header>
+      <form class="controls" id="sabForm">
+        <label class="check danger"><input type="checkbox" name="sabotage" checked> Remove the safety lock (sabotage)</label>
+        <label>How long the risky moment lasts: <span class="val" data-for="race"></span>
+          <input type="range" name="race" min="0" max="500" step="25" value="200">
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn primary">Start</button>
+          <button type="button" class="btn" data-stop="sab">Stop</button>
+        </div>
+      </form>
+      <div class="live-grid">
+        <div class="panel map-panel" data-learn="sabotage">
+          <div class="panel-head"><h2>Red pages lost a write</h2><button class="info" aria-label="Explain sabotage">i</button></div>
+          <div class="map-wrap">
+            <canvas class="pagemap" id="sabMap"></canvas>
+            <div class="map-empty" id="sabEmpty"><p>Press <b>Start</b>.<br>Lost writes will show up in red.</p></div>
+          </div>
+          <ul class="legend" id="sabLegend"></ul>
+        </div>
+        <div class="side">
+          <div class="panel verdict" id="sabVerdict">
+            <span class="verdict-label">Lost writes</span>
+            <span class="verdict-num" id="sabCount">0</span>
+            <span class="verdict-text" id="sabText">Not started.</span>
+          </div>
+          <dl class="hero-figs">
+            <div><dt>Pages that lost data</dt><dd id="sabPages">0</dd></div>
+            <div><dt>Times a thread safely waited</dt><dd id="sabWaits">0</dd></div>
+          </dl>
+          <div class="panel">
+            <div class="panel-head"><h2>Lost writes over time</h2></div>
+            <div class="chart short" id="sabChart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= BENCH ======================= -->
+    <section class="tab" id="tab-bench" role="tabpanel" hidden>
+      <header class="tab-head">
+        <h1>Benchmarks and advisor</h1>
+        <p>Experiments measured on this computer, each with a chart and a one-line conclusion. <button type="button" class="about" data-learn="about-bench">About this screen</button></p>
+      </header>
+      <div class="bench-picks">
+        <button class="pick primary" data-bench="grid"><b>How much RAM does it need?</b><span>The advisor. About 10 seconds.</span></button>
+        <button class="pick" data-bench="locality"><b>Does loop order matter?</b><span>Same work, two loop orders.</span></button>
+        <button class="pick" data-bench="compression"><b>Is compression worth it?</b><span>Memory saved vs. time spent.</span></button>
+        <button class="pick" data-bench="latency"><b>How long is one page fault?</b><span>Timed in microseconds.</span></button>
+        <button class="pick" data-bench="scaling"><b>Do helper threads help?</b><span>0 to 8 background threads.</span></button>
+        <button class="pick" data-bench="vmscale"><b>Does Windows scale?</b><span>Memory system calls on 1 to 8 threads.</span></button>
+      </div>
+      <div class="controls slim">
+        <label>Program used by the advisor
+          <select id="benchWorkload"><option value="phase" selected>Works on one area, then moves on</option><option value="hotcold">Uses a few pages much more than others</option><option value="random">Jumps around at random</option></select>
+        </label>
+        <p class="progress" id="benchProgress"></p>
+      </div>
+      <div class="panel advisor" id="advisor" data-learn="advisor" hidden>
+        <div class="panel-head"><h2>Advisor's recommendation</h2><button class="info" aria-label="Explain the advisor">i</button></div>
+        <p class="advice" id="adviceText"></p>
+        <dl class="figures" id="adviceFigs"></dl>
+      </div>
+      <div class="bench-out" id="benchOut"><p class="empty">Pick a question above.</p></div>
+    </section>
+
+    <!-- ======================= REPLAY ======================= -->
+    <section class="tab" id="tab-replay" role="tabpanel" hidden>
+      <header class="tab-head">
+        <h1>Replay</h1>
+        <p>Every live and sabotage run is saved and can be played back without running anything. <button type="button" class="about" data-learn="about-replay">About this screen</button></p>
+      </header>
+      <div class="panel">
+        <div class="panel-head"><h2>Saved runs</h2><button class="btn small" id="replayRefresh">Refresh</button></div>
+        <ul class="recordings" id="recordings"><li class="empty">No saved runs yet. Start a live or sabotage run first.</li></ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ======================= WELCOME ======================= -->
+<div class="welcome" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welTitle">
+  <div class="welcome-card">
+    <h2 id="welTitle">What is PageForge?</h2>
+    <p class="lead">A cache server that holds more data in the same RAM. When other programs need memory, it compresses the data nobody is reading instead of deleting it.</p>
+    <div class="analogy">
+      <div class="a-item"><span class="sw" style="background:var(--s-resident)"></span><div><b>RAM is a small desk.</b> Only a few sheets of paper (pages) fit on it.</div></div>
+      <div class="a-item"><span class="sw" style="background:var(--s-compressed)"></span><div><b>When the desk is full,</b> a sheet is shrunk and put in a drawer (compression).</div></div>
+      <div class="a-item"><span class="sw" style="background:var(--s-faulting)"></span><div><b>When that sheet is needed again,</b> the program pauses, the sheet comes back out, and the program continues (a page fault).</div></div>
+      <div class="a-item"><span class="sw" style="background:var(--s-evicting)"></span><div><b>Which sheet should go in the drawer?</b> That choice is the policy, and a good one keeps the program fast.</div></div>
+    </div>
+    <p>PageForge does this itself, inside the program, on top of Windows, with real CPU page faults. The <b>Cache server</b> tab runs it; the lab tabs show the memory manager inside it at work.</p>
+    <div class="welcome-actions">
+      <button class="btn primary" id="welClose">Open the cache server</button>
+      <button class="btn" id="welTour">Tour the lab (3 minutes)</button>
+    </div>
+  </div>
+</div>
+
+<aside class="learn" id="learn" hidden aria-live="polite">
+  <button class="close" id="learnClose" aria-label="Close explanation">×</button>
+  <h2 id="learnTitle"></h2>
+  <div id="learnBody"></div>
+</aside>
+
+<div class="tour" id="tour" hidden>
+  <div class="tour-step" id="tourStep"></div>
+  <p class="tour-text" id="tourText"></p>
+  <div class="tour-actions">
+    <button class="btn" id="tourPrev">Back</button>
+    <button class="btn primary" id="tourNext">Next</button>
+    <button class="btn" id="tourExit">End demo</button>
+  </div>
+</div>
+<div class="tooltip" id="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
