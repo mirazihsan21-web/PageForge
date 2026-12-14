@@ -8,7 +8,7 @@ export const FPS = 30;
 const TITLE = 3 * FPS;   // title card
 const END = 4 * FPS;     // end card
 const GAP = 4;           // frames between scenes
-const PROOF_TAIL = Math.round(1.2 * FPS);
+const PROOF_TAIL = Math.round(2.5 * FPS);
 // how long the picture stays after the voice ends, per scene (seconds)
 const HOLD: Record<number, number> = { 3: 2.2 };
 const REPO = 'github.com/mirazihsan21-web/PageForge';
@@ -55,7 +55,7 @@ const Captions: React.FC<{ s: Scene }> = ({ s }) => {
   const c = s.captions.find((x, i) => t >= x.start - 0.08 && t < (s.captions[i + 1]?.start ?? x.end + 0.6) - 0.08);
   if (!c) return null;
   return (
-    <div style={{ position: 'absolute', left: 0, right: 0, bottom: 46, display: 'flex', justifyContent: 'center' }}>
+    <div style={{ position: 'absolute', left: 0, right: 0, bottom: 150, display: 'flex', justifyContent: 'center' }}>
       <div style={{ background: 'rgba(27,27,27,.86)', fontFamily: TEXT, fontSize: 36, lineHeight: 1.3,
         padding: '10px 24px', borderRadius: 8, maxWidth: 1500, textAlign: 'center' }}>
         {c.words.map((w, i) => (
@@ -188,7 +188,7 @@ const Proof: React.FC<{ s: Scene }> = ({ s }) => {
   ];
   const out = 1 - ease(f, sceneFrames(s) - GAP - 10, sceneFrames(s) - GAP);
   return (
-    <AbsoluteFill style={{ background: C.window, alignItems: 'center', justifyContent: 'center', opacity: out }}>
+    <AbsoluteFill style={{ background: C.window, alignItems: 'center', justifyContent: 'flex-start', paddingTop: 60, opacity: out }}>
       <Card width={1500}>
         <div style={{ fontFamily: FONT, fontSize: 52, fontWeight: 600, color: C.ink, marginBottom: 28 }}>How we know it works</div>
         {items.map((it) => {
@@ -200,7 +200,7 @@ const Proof: React.FC<{ s: Scene }> = ({ s }) => {
               <div style={{ width: 30, height: 30, borderRadius: 15, background: a > 0.5 ? C.good : C.grey, marginTop: 8, flexShrink: 0,
                 display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 20, fontFamily: TEXT }}>✓</div>
               <div>
-                <div style={{ fontFamily: FONT, fontSize: 38, fontWeight: 600, color: C.ink }}>{it.big}</div>
+                <div style={{ fontFamily: FONT, fontSize: 38, fontWeight: 600, color: it.big === REPO && a > 0.5 ? C.accent : C.ink }}>{it.big}</div>
                 <div style={{ fontFamily: TEXT, fontSize: 26, color: C.mute, marginTop: 4, maxWidth: 1250 }}>{it.small}</div>
               </div>
             </div>
