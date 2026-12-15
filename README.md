@@ -9,6 +9,8 @@
 
 ![The Cache tab of the dashboard](docs/img/cache.png)
 
+**[▶ Watch the demo video](https://github.com/mirazihsan21-web/PageForge/releases/download/v1.0.0/PageForge-demo.mp4)** (3½ minutes): the cache surviving memory pressure, real page faults step by step, threads and race conditions, classic OS results, and the Redis comparison.
+
 ## Table of contents
 
 - [Overview](#overview)
