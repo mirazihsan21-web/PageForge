@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/13d64374-97de-4ab3-9bc9-2eabbe2e30de
-
 # PageForge
 
 **A Redis-compatible cache for Windows that compresses instead of forgetting, built on a user-space virtual memory manager that runs on real CPU page faults.**
@@ -11,9 +7,11 @@ https://github.com/user-attachments/assets/13d64374-97de-4ab3-9bc9-2eabbe2e30de
 ![Protocol](https://img.shields.io/badge/protocol-Redis%20RESP2%20%2F%20RESP3-8764B8)
 ![License](https://img.shields.io/badge/license-MIT-107C10)
 
-![The Cache tab of the dashboard](docs/img/cache.png)
+https://github.com/user-attachments/assets/13d64374-97de-4ab3-9bc9-2eabbe2e30de
 
-**[▶ Watch the demo video](https://github.com/mirazihsan21-web/PageForge/releases/download/v1.0.0/PageForge-demo.mp4)** (3½ minutes): the cache surviving memory pressure, real page faults step by step, threads and race conditions, classic OS results, and the Redis comparison.
+*Demo video (3½ minutes): the cache surviving memory pressure, real page faults step by step, threads and race conditions, classic OS results, and the Redis comparison. Full 1080p version: [docs/video/PageForge-demo.mp4](docs/video/PageForge-demo.mp4).*
+
+![The Cache tab of the dashboard](docs/img/cache.png)
 
 ## Table of contents
 
